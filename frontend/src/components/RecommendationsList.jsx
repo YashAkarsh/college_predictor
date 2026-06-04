@@ -128,16 +128,17 @@ export default function RecommendationsList({
     if (hasCivil) branchKeys.Civil = true;
     setSelectedBranches(branchKeys);
 
-    // Only match a specific college if the user explicitly typed its full name or abbreviation in brackets
+    // Only match a specific college if the user explicitly typed its full name or a unique abbreviation
     let matchedCollege = 'All';
+    const commonAbbreviations = ['iit', 'nit', 'iiit', 'gfti'];
     if (pref.trim()) {
       for (const col of uniqueColleges) {
         if (col === 'All') continue;
         const colLower = col.toLowerCase();
         
-        // Only match on the bracketed abbreviation (e.g. "(BHU)" or "(ISM)") or full college name
+        // Only match on unique bracketed abbreviations (e.g. "(BHU)", "(ISM)"), skip generic ones like "(IIT)", "(IIIT)"
         const bracketMatch = col.match(/\(([^)]+)\)/);
-        if (bracketMatch && pref.includes(bracketMatch[1].toLowerCase())) {
+        if (bracketMatch && !commonAbbreviations.includes(bracketMatch[1].toLowerCase()) && pref.includes(bracketMatch[1].toLowerCase())) {
           matchedCollege = col;
           break;
         }

@@ -208,7 +208,7 @@ export default function App() {
       {/* Header */}
       <header className="header">
         <div className="logo" onClick={() => setView('form')} style={{ cursor: 'pointer' }}>
-          <span>College<span className="logo-highlight">Predictor</span></span>
+          <span>Branch<span className="logo-highlight">Wise</span></span>
         </div>
         <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           {bypassLogin && (
