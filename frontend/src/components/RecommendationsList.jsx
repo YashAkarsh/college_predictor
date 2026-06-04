@@ -38,6 +38,13 @@ export default function RecommendationsList({
     setPrefText(userInputs?.preferences || '');
   }, [userInputs]);
 
+  // Track the original top recommendation from the backend to correctly attach the AI explanation
+  const originalTopChoice = useMemo(() => {
+    const recs = results?.recommendations || [];
+    if (recs.length === 0) return null;
+    return { college_name: recs[0].college_name, branch_name: recs[0].branch_name };
+  }, [results]);
+
   const recommendations = results?.recommendations || [];
 
   const getBackendCategory = (category, gender) => {
@@ -121,26 +128,21 @@ export default function RecommendationsList({
     if (hasCivil) branchKeys.Civil = true;
     setSelectedBranches(branchKeys);
 
+    // Only match a specific college if the user explicitly typed its full name or abbreviation in brackets
     let matchedCollege = 'All';
     if (pref.trim()) {
       for (const col of uniqueColleges) {
         if (col === 'All') continue;
         const colLower = col.toLowerCase();
         
-        const shortNames = [];
+        // Only match on the bracketed abbreviation (e.g. "(BHU)" or "(ISM)") or full college name
         const bracketMatch = col.match(/\(([^)]+)\)/);
-        if (bracketMatch) {
-          shortNames.push(bracketMatch[1].toLowerCase());
+        if (bracketMatch && pref.includes(bracketMatch[1].toLowerCase())) {
+          matchedCollege = col;
+          break;
         }
         
-        const parts = col.split(/[\s,()]+/);
-        parts.forEach(p => {
-          if (p.length > 3 && p.toLowerCase() !== 'institute' && p.toLowerCase() !== 'technology' && p.toLowerCase() !== 'national' && p.toLowerCase() !== 'indian') {
-            shortNames.push(p.toLowerCase());
-          }
-        });
-        
-        if (shortNames.some(sn => pref.includes(sn)) || pref.includes(colLower)) {
+        if (pref.includes(colLower)) {
           matchedCollege = col;
           break;
         }
@@ -563,7 +565,7 @@ export default function RecommendationsList({
                     <div className="college-details">
                       <span className="college-name">
                         {item.college_name}
-                        {idx === 0 && results?.ai_explanation && (
+                        {originalTopChoice && item.college_name === originalTopChoice.college_name && item.branch_name === originalTopChoice.branch_name && results?.ai_explanation && (
                           <button
                             className={`info-toggle-btn ${showTopChoiceExplanation ? 'active' : ''}`}
                             onClick={(e) => {
@@ -614,7 +616,7 @@ export default function RecommendationsList({
                   </div>
 
                   {/* Nested Top Choice Explanation under the first card */}
-                  {idx === 0 && showTopChoiceExplanation && results?.ai_explanation && (
+                  {originalTopChoice && item.college_name === originalTopChoice.college_name && item.branch_name === originalTopChoice.branch_name && showTopChoiceExplanation && results?.ai_explanation && (
                     <div className="top-choice-explanation">
                       <Sparkles size={14} className="text-green animate-pulse" style={{ flexShrink: 0, marginTop: '2px', color: '#87FF8B' }} />
                       <p>{results.ai_explanation}</p>
