@@ -1,3 +1,0 @@
-# Redirect all /api/* requests to your backend server in production
-# Replace the URL below with your public backend server URL (e.g., your ngrok URL or production API domain)
-/api/*  https://backstage-shuffle-french.ngrok-free.dev/:splat 200
