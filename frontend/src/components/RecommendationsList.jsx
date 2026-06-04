@@ -100,7 +100,7 @@ export default function RecommendationsList({
   // Extract all unique colleges from the results list
   const uniqueColleges = useMemo(() => {
     const list = recommendations.map(item => item.college_name);
-    return ['All', ...new Set(list)].sort();
+    return ['All', ...[...new Set(list)].sort()];
   }, [recommendations]);
 
   React.useEffect(() => {
