@@ -1,0 +1,39 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "alpha-auth",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-05-26",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "observability": {
+    "enabled": true,
+  },
+  "upload_source_maps": true,
+  "assets": {
+    "directory": "../auth-ui/dist",
+    "binding": "ASSETS",
+  },
+  "vars": {
+    "GOOGLE_CLIENT_ID": "203875854365-972hqmaki0cuq9dh3u2eld45c8jq2610.apps.googleusercontent.com",
+    "MICROSOFT_CLIENT_ID": "8abfb7b8-bf3b-4529-a638-81075273a1eb",
+    "MICROSOFT_TENANT_ID": "d8947837-179a-488b-9cf1-846afebc9a2c",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "alpha-auth-db",
+      "database_id": "3fb950f5-71dd-4f81-8951-f769659750c4",
+      "remote": true,
+    },
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV_AUTH_CHALLENGES",
+      "remote": true,
+      "id": "8fdc2823d4d64523bb9df0733d843993",
+    },
+  ],
+}

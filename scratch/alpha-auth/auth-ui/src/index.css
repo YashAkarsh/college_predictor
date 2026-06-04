@@ -1,0 +1,66 @@
+:root {
+  --text: #bbcabf;
+  --text-h: #ffffff;
+  --bg: #0b0f10;
+  --card-bg: #000000;
+  --border: rgba(187, 202, 191, 0.1);
+  --input-bg: #0b0f10;
+  --input-border: rgba(187, 202, 191, 0.2);
+  --accent: #87ff8b;
+  --accent-text: #000000;
+  --secondary-text: rgba(187, 202, 191, 0.6);
+  --shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+  --sans: 'Hanken Grotesk', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Hanken Grotesk', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/145% var(--sans);
+  letter-spacing: 0.14px;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
