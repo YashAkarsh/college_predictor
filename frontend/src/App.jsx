@@ -291,6 +291,7 @@ export default function App() {
           results={results}
           userInputs={userInputs}
           user={user}
+          token={token}
           onEdit={() => setView('form')}
           onRefinePreferences={handleRefinePreferences}
           onSignIn={handleSignIn}

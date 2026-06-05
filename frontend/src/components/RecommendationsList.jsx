@@ -9,6 +9,7 @@ export default function RecommendationsList({
   results,
   userInputs,
   user,
+  token,
   onEdit,
   onRefinePreferences,
   onSignIn
@@ -66,7 +67,8 @@ export default function RecommendationsList({
       const response = await fetch(`/api/export-choices`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          ...(token ? { 'Authorization': `Bearer ${token}` } : {})
         },
         body: JSON.stringify({
           rank: userInputs.rank,
