@@ -4,12 +4,21 @@ import RecommendationsList from './components/RecommendationsList';
 import QuestionnaireWizard from './components/QuestionnaireWizard';
 import StatsDashboardModal from './components/StatsDashboardModal';
 import { Sparkles, BarChart3, Lock } from 'lucide-react';
+import alphajeeLogo from './assets/logo.png';
+
+// Helper to safely parse JSON from sessionStorage
+const getSessionJSON = (key) => {
+  try {
+    const val = sessionStorage.getItem(key);
+    return val ? JSON.parse(val) : null;
+  } catch { return null; }
+};
 
 export default function App() {
-  const [view, setView] = useState('form'); // 'form', 'questionnaire', or 'results'
+  const [view, setView] = useState(() => sessionStorage.getItem('bw_view') || 'form');
   const [loading, setLoading] = useState(false);
-  const [userInputs, setUserInputs] = useState(null);
-  const [results, setResults] = useState(null);
+  const [userInputs, setUserInputs] = useState(() => getSessionJSON('bw_userInputs'));
+  const [results, setResults] = useState(() => getSessionJSON('bw_results'));
   const [questions, setQuestions] = useState([]);
   const [initialProfile, setInitialProfile] = useState(null);
 
@@ -17,6 +26,17 @@ export default function App() {
   const [token, setToken] = useState(localStorage.getItem('alpha_token') || null);
   const [showStatsModal, setShowStatsModal] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
+
+  // Persist view, userInputs, and results to sessionStorage
+  useEffect(() => {
+    sessionStorage.setItem('bw_view', view);
+  }, [view]);
+  useEffect(() => {
+    if (userInputs) sessionStorage.setItem('bw_userInputs', JSON.stringify(userInputs));
+  }, [userInputs]);
+  useEffect(() => {
+    if (results) sessionStorage.setItem('bw_results', JSON.stringify(results));
+  }, [results]);
 
   useEffect(() => {
     const storedUser = localStorage.getItem('alpha_user');
@@ -207,8 +227,9 @@ export default function App() {
     <div className="app-container">
       {/* Header */}
       <header className="header">
-        <div className="logo" onClick={() => setView('form')} style={{ cursor: 'pointer' }}>
-          <span>Branch<span className="logo-highlight">Wise</span></span>
+        <div className="logo" onClick={() => setView('form')} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <img src={alphajeeLogo} alt="AlphaJEE" style={{ height: '32px', width: '32px', objectFit: 'contain' }} />
+          <span>Branch<span className="logo-highlight">Wise</span> <span style={{ fontSize: '11px', fontWeight: '400', color: 'var(--text-muted)', marginLeft: '4px' }}>By AlphaJEE</span></span>
         </div>
         <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           {bypassLogin && (
@@ -307,7 +328,7 @@ export default function App() {
 
       {/* Footer */}
       <footer className="footer">
-        <span>2026 CollegePredictor. MERITVERSE PVT LTD.</span>
+        <span>2026 BranchWise. MERITVERSE PVT LTD.</span>
         <div className="footer-links">
           <a href="#privacy" onClick={(e) => e.preventDefault()}>Privacy Policy</a>
           <a href="#terms" onClick={(e) => e.preventDefault()}>Terms of Service</a>

@@ -400,7 +400,7 @@ export default function RecommendationsList({
         {/* Results Header */}
         <div className="results-header-row">
           <div className="results-title-group">
-            <h1>JEE Predictor 2026</h1>
+            <h1>BranchWise 2026</h1>
             <p className="results-subtitle">Personalized results based on your academic profile and AI query</p>
           </div>
 

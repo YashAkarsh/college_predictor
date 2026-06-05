@@ -211,7 +211,7 @@ def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: s
             else:
                 filtered_candidates.append((point, final_score))
                 
-        top_candidates = filtered_candidates[:40]
+        top_candidates = filtered_candidates[:120]
     
     recommendations = []
     for point, final_score in top_candidates:
