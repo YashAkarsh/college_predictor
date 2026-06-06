@@ -47,7 +47,7 @@ services:
       - ./structured_json:/app/structured_json
       - ./data_beta:/app/data_beta
     ports:
-      - "8000:8000"
+      - "80:8000"
     logging:
       driver: "json-file"
       options:
@@ -65,8 +65,7 @@ services:
     depends_on:
       - backend
     ports:
-      - "80:80"
+      - "8080:80"
 
 volumes:
   postgres_data:
-
