@@ -153,8 +153,7 @@ export default function RecommendationsList({
     }
     setSelectedCollege(matchedCollege);
     
-    const isQueryEmpty = !results?.profile?.vector_query?.trim();
-    setSortBy(isQueryEmpty ? 'cutoff' : 'score');
+    setSortBy('cutoff');
   }, [results, userInputs, uniqueColleges]);
 
   // Toggle branch filter

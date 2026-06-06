@@ -105,7 +105,6 @@ def build_categorized_preference_list(db: Session, rank: int, category: str, pro
     
     final_recommendations.sort(key=lambda x: (
         category_order.get(x["category"], 5),
-        0 if x["is_ai_recommended"] else 1,
         x["closing_rank"]
     ))
     
@@ -149,10 +148,6 @@ def get_user_from_token(token: str) -> dict | None:
         return None
 
 def enforce_authentication(authorization: str = None):
-    client_id = os.getenv("ALPHA_AUTH_CLIENT_ID", "client_placeholder")
-    if client_id == "client_placeholder" or not client_id:
-        return
-        
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Authentication required. Please log in.")
         
