@@ -5,11 +5,16 @@ from qdrant_client import (QdrantClient)
 from qdrant_client.models import (Filter,HasIdCondition)
 import crud
 import re
+import os
 
 
 model = SentenceTransformer("BAAI/bge-small-en-v1.5")
 
-qdrant = QdrantClient(path="./qdrant_data")
+QDRANT_URL = os.getenv("QDRANT_URL")
+if QDRANT_URL:
+    qdrant = QdrantClient(url=QDRANT_URL)
+else:
+    qdrant = QdrantClient(path="./qdrant_data")
 
 def calculate_hybrid_score(v_score: float, payload: dict, profile: dict) -> float:
     score = v_score

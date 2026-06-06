@@ -18,9 +18,11 @@ model = SentenceTransformer(
 
 print("Connecting to Qdrant...")
 
-client = QdrantClient(
-    path="./qdrant_data"
-)
+QDRANT_URL = os.getenv("QDRANT_URL")
+if QDRANT_URL:
+    client = QdrantClient(url=QDRANT_URL)
+else:
+    client = QdrantClient(path="./qdrant_data")
 
 
 db = SessionLocal()

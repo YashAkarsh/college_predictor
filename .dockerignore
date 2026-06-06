@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+env/
+venv/
+.venv/
+
+# Frontend build artifacts & deps
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# Git
+.git/
+.gitignore
+
+# Data (mounted as volumes, not baked into image)
+qdrant_data/
+Old-data/
+data_beta/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+
+# Env files (passed at runtime)
+.env
+.env.*
+frontend/.env
+frontend/.env.*
+
+# Logs
+logs/
+*.log
+
+# Misc
+tempCodeRunnerFile.py
+scratch/
+*.db
+*.sqlite

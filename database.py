@@ -1,7 +1,8 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
+import os
 
-DATABASE_URL = "postgresql://postgres:6126asd@localhost:5432/college_predictor"
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:6126asd@localhost:5432/college_predictor")
 
 engine = create_engine(DATABASE_URL)
 

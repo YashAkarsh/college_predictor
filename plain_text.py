@@ -6,8 +6,18 @@ def main():
     colleges_data_dir = "Colleges_data"
     print(f"Cleaning and recreating {colleges_data_dir} directory...")
     if os.path.exists(colleges_data_dir):
-        shutil.rmtree(colleges_data_dir)
-    os.makedirs(colleges_data_dir, exist_ok=True)
+        for item in os.listdir(colleges_data_dir):
+            item_path = os.path.join(colleges_data_dir, item)
+            try:
+                if os.path.isfile(item_path) or os.path.islink(item_path):
+                    os.unlink(item_path)
+                elif os.path.isdir(item_path):
+                    shutil.rmtree(item_path)
+            except Exception as e:
+                print(f"Failed to delete {item_path}: {e}")
+    else:
+        os.makedirs(colleges_data_dir, exist_ok=True)
+
 
     folders = [
         "structured_json/iit",

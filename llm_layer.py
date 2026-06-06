@@ -6,9 +6,21 @@ import re
 
 load_dotenv() 
 
-API_KEY = os.getenv("GEMINI_API_KEY")
+USE_VERTEX = os.getenv("USE_VERTEX", "false").lower() == "true"
+GCP_PROJECT = os.getenv("GCP_PROJECT")
+GCP_LOCATION = os.getenv("GCP_LOCATION", "us-central1")
+MODEL_NAME = os.getenv("LLM_MODEL", "gemini-2.5-flash")
 
-client = genai.Client(api_key=API_KEY)
+if USE_VERTEX:
+    client = genai.Client(
+        vertexai=True,
+        project=GCP_PROJECT,
+        location=GCP_LOCATION
+    )
+else:
+    API_KEY = os.getenv("GEMINI_API_KEY")
+    client = genai.Client(api_key=API_KEY)
+
 
 
 
@@ -56,7 +68,7 @@ Example:
 """
 
     response = client.models.generate_content(
-        model="gemini-3.1-flash-lite",
+        model=MODEL_NAME,
         contents=prompt
     )
 
@@ -118,7 +130,7 @@ def extract_preferences(user_text: str,home_state: str):
         """
 
     response = client.models.generate_content(
-        model="gemini-3.1-flash-lite",
+        model=MODEL_NAME,
         contents=prompt
     )
 
@@ -156,7 +168,7 @@ CRITICAL: You MUST be extremely specific. If the student has preferences for thi
 Keep the message crisp, short, and highly particular. Use 1 or 2 emojis.
 """
     response = client.models.generate_content(
-        model="gemini-3.1-flash-lite",
+        model=MODEL_NAME,
         contents=prompt
     )
     return response.text.strip()
