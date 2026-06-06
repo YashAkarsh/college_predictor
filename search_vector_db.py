@@ -20,11 +20,12 @@ def calculate_hybrid_score(v_score: float, payload: dict, profile: dict) -> floa
     score = v_score
 
     pref_states = profile.get("preferred_states", [])
-    if pref_states:
+    if isinstance(pref_states, list) and pref_states:
         college_name = payload.get("college_name", "")
         state = payload.get("state") or crud.get_college_state(college_name)
-        if state and any(ps.strip().lower() == state.lower() for ps in pref_states):
+        if state and any(ps.strip().lower() == state.lower() for ps in pref_states if isinstance(ps, str)):
             score += 0.05
+
 
     if profile.get("coding_culture"):
         branch_name = payload.get("branch_name", "").lower()
