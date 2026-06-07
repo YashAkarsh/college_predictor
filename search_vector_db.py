@@ -28,23 +28,15 @@ def calculate_hybrid_score(v_score: float, payload: dict, profile: dict) -> floa
 
 
     if profile.get("coding_culture"):
-        branch_name = payload.get("branch_name", "").lower()
-        coding_branches = [
-            "computer", "cse", "software", "artificial intelligence", "data science",
-            "machine learning", "computational", "computing"
-        ]
-        if any(cb in branch_name for cb in coding_branches):
+        clubs = payload.get("student_clubs", [])
+        coding_club_keywords = ["coding", "programming", "software", "hackathon", "ai", "machine learning", "robotics", "cyber"]
+        has_coding_club = False
+        for club in clubs:
+            if any(kw in club.lower() for kw in coding_club_keywords):
+                has_coding_club = True
+                break
+        if has_coding_club:
             score += 0.15
-        else:
-            clubs = payload.get("student_clubs", [])
-            coding_club_keywords = ["coding", "programming", "software", "hackathon", "ai", "machine learning", "robotics", "cyber"]
-            has_coding_club = False
-            for club in clubs:
-                if any(kw in club.lower() for kw in coding_club_keywords):
-                    has_coding_club = True
-                    break
-            if has_coding_club:
-                score += 0.01
 
     if profile.get("startup_culture"):
         incubator = payload.get("incubation_center_name")
