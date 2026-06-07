@@ -7,6 +7,10 @@ import json
 import urllib.request
 import urllib.parse
 import urllib.error
+import hmac
+import hashlib
+import base64
+import time
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 import uvicorn
@@ -21,6 +25,8 @@ from pydantic import BaseModel
 from dotenv import load_dotenv
 
 load_dotenv()
+
+SESSION_SECRET = os.getenv("SESSION_SECRET", "alphajee_secure_session_secret_key_change_me_in_prod")
 
 
 def load_college_json(college_id: int):
@@ -138,9 +144,44 @@ app.add_middleware(
 
 token_cache = {}
 
+def sign_payload(payload: dict, secret: str) -> str:
+    payload_str = json.dumps(payload, separators=(',', ':'))
+    payload_b64 = base64.urlsafe_b64encode(payload_str.encode('utf-8')).decode('utf-8')
+    signature = hmac.new(secret.encode('utf-8'), payload_b64.encode('utf-8'), hashlib.sha256).digest()
+    signature_b64 = base64.urlsafe_b64encode(signature).decode('utf-8')
+    return f"{payload_b64}.{signature_b64}"
+
+def verify_token(token: str, secret: str) -> dict | None:
+    try:
+        parts = token.split('.')
+        if len(parts) != 2:
+            return None
+        payload_b64, signature_b64 = parts
+        
+        expected_sig = hmac.new(secret.encode('utf-8'), payload_b64.encode('utf-8'), hashlib.sha256).digest()
+        expected_sig_b64 = base64.urlsafe_b64encode(expected_sig).decode('utf-8')
+        
+        if not hmac.compare_digest(signature_b64, expected_sig_b64):
+            return None
+            
+        payload_str = base64.urlsafe_b64decode(payload_b64.encode('utf-8')).decode('utf-8')
+        payload = json.loads(payload_str)
+        
+        if "exp" in payload and time.time() > payload["exp"]:
+            return None
+            
+        return payload
+    except Exception:
+        return None
+
 def get_user_from_token(token: str) -> dict | None:
     if not token:
         return None
+        
+    local_user = verify_token(token, SESSION_SECRET)
+    if local_user:
+        return local_user
+        
     if token in token_cache:
         return token_cache[token]
     try:
@@ -244,9 +285,13 @@ def auth_callback(request: CallbackRequest):
             user_info = get_user_from_token(access_token)
             if not user_info:
                 raise HTTPException(status_code=400, detail="Failed to retrieve user profile")
-                
+            
+            user_info_copy = dict(user_info)
+            user_info_copy["exp"] = time.time() + 30 * 24 * 3600
+            local_session_token = sign_payload(user_info_copy, SESSION_SECRET)
+            
             return {
-                "access_token": access_token,
+                "access_token": local_session_token,
                 "user": user_info
             }
     except urllib.error.HTTPError as e:
