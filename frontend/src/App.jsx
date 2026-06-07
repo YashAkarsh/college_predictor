@@ -29,7 +29,7 @@ export default function App() {
   const [showStatsModal, setShowStatsModal] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
 
-  
+
   useEffect(() => {
     sessionStorage.setItem('bw_view', view);
   }, [view]);
@@ -110,7 +110,7 @@ export default function App() {
     setUser(null);
   };
 
-  
+
   const getBackendCategory = (category, gender) => {
     let catPrefix = "";
     if (category === "General") catPrefix = "OPEN";
@@ -128,7 +128,7 @@ export default function App() {
     setLoading(true);
     setUserInputs(inputs);
 
-    
+
     try {
       const followupPayload = {
         query: inputs.preferences,
@@ -161,7 +161,7 @@ export default function App() {
         setInitialProfile(data.profile);
         setView('questionnaire');
       } else {
-        
+
         await handleFetchRecommendations(inputs, data.profile);
       }
     } catch (error) {
@@ -239,7 +239,7 @@ export default function App() {
 
   return (
     <div className="app-container">
-      {}
+      { }
       <header className="header">
         <div className="logo" onClick={() => setView('form')} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <img src={alphajeeLogo} alt="AlphaJEE" style={{ height: '32px', width: '32px', objectFit: 'contain' }} />
@@ -255,9 +255,9 @@ export default function App() {
                 </button>
               )}
               <div className="avatar-wrapper" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <img 
-                  src={user.profile?.avatar_url || 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y'} 
-                  alt={user.profile?.display_name || user.username} 
+                <img
+                  src={user.profile?.avatar_url || 'https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp&f=y'}
+                  alt={user.profile?.display_name || user.username}
                   className="user-avatar"
                   style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--primary-green)' }}
                 />
@@ -278,7 +278,7 @@ export default function App() {
         </div>
       </header>
 
-      {}
+      { }
       {loading ? (
         <div className="predictor-main">
           <div className="loader-wrapper">
@@ -287,9 +287,9 @@ export default function App() {
           </div>
         </div>
       ) : view === 'form' ? (
-        <PredictorForm 
-          onSubmit={handlePredict} 
-          loading={loading} 
+        <PredictorForm
+          onSubmit={handlePredict}
+          loading={loading}
           user={user}
           onSignIn={handleSignIn}
           authLoading={authLoading}
@@ -303,9 +303,9 @@ export default function App() {
           onSkipAll={() => handleQuestionnaireSubmit(initialProfile)}
         />
       ) : view === 'privacy' || view === 'terms' ? (
-        <LegalPage 
-          type={view} 
-          onBack={() => setView(previousView)} 
+        <LegalPage
+          type={view}
+          onBack={() => setView(previousView)}
         />
       ) : (
         <RecommendationsList
@@ -329,19 +329,19 @@ export default function App() {
       {/* Footer */}
       <footer className="footer">
         <div className="footer-left" style={{ display: 'flex', flexDirection: 'column', gap: '4px', textAlign: 'left' }}>
-          <span>2026 BranchWise. MERITVERSE PVT LTD.</span>
+          <span>2026 BranchWise. MERITVERSE PRIVATE LIMITED.</span>
           <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Devs: Yash Akarsh and Samarth Ravishankar</span>
         </div>
         <div className="footer-links">
-          <a href="#privacy" onClick={(e) => { 
-            e.preventDefault(); 
+          <a href="#privacy" onClick={(e) => {
+            e.preventDefault();
             if (view !== 'privacy' && view !== 'terms') setPreviousView(view);
-            setView('privacy'); 
+            setView('privacy');
           }}>Privacy Policy</a>
-          <a href="#terms" onClick={(e) => { 
-            e.preventDefault(); 
+          <a href="#terms" onClick={(e) => {
+            e.preventDefault();
             if (view !== 'privacy' && view !== 'terms') setPreviousView(view);
-            setView('terms'); 
+            setView('terms');
           }}>Terms of Service</a>
         </div>
       </footer>
