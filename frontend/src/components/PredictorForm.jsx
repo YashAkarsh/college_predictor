@@ -122,35 +122,35 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
               onChange={(e) => setPreferences(e.target.value)}
             />
           </div>
-        </div>
 
-        {/* Qualified for JEE Advanced Checkbox Toggle */}
-        <div className="form-group full-width exam-type-group" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-          <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '6px 0' }}>
-            <input 
-              type="checkbox" 
-              checked={qualifiedAdv} 
-              onChange={(e) => setQualifiedAdv(e.target.checked)}
-              style={{ width: '18px', height: '18px', accentColor: 'var(--primary-green)', cursor: 'pointer' }}
-            />
-            <span style={{ fontSize: '15px', fontWeight: '500', color: 'var(--text-secondary)' }}>Qualified for JEE Advanced?</span>
-          </label>
-        </div>
-
-        {qualifiedAdv && (
-          <div className="form-group full-width" style={{ animation: 'fadeIn 0.2s ease-in-out' }}>
-            <label htmlFor="advRank">JEE Advanced Rank</label>
-            <input
-              id="advRank"
-              type="number"
-              min="1"
-              placeholder="Enter your Advanced rank"
-              value={advRank}
-              onChange={(e) => setAdvRank(e.target.value)}
-              required
-            />
+          {/* Qualified for JEE Advanced Checkbox Toggle */}
+          <div className="form-group full-width exam-type-group" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '6px 0' }}>
+              <input 
+                type="checkbox" 
+                checked={qualifiedAdv} 
+                onChange={(e) => setQualifiedAdv(e.target.checked)}
+                style={{ width: '18px', height: '18px', accentColor: 'var(--primary-green)', cursor: 'pointer' }}
+              />
+              <span style={{ fontSize: '15px', fontWeight: '500', color: 'var(--text-secondary)' }}>Qualified for JEE Advanced?</span>
+            </label>
           </div>
-        )}
+
+          {qualifiedAdv && (
+            <div className="form-group full-width" style={{ animation: 'fadeIn 0.2s ease-in-out' }}>
+              <label htmlFor="advRank">JEE Advanced Rank</label>
+              <input
+                id="advRank"
+                type="number"
+                min="1"
+                placeholder="Enter your Advanced rank"
+                value={advRank}
+                onChange={(e) => setAdvRank(e.target.value)}
+                required
+              />
+            </div>
+          )}
+        </div>
 
         {/* Action Button */}
         <button type="submit" className="action-btn" disabled={loading}>

@@ -187,9 +187,9 @@ export default function RecommendationsList({
       const matchesSearch = collegeMatch || branchMatch;
 
       // 3. College Type check
-      const isIIT = item.college_name.toLowerCase().includes('iit') || item.college_name.toLowerCase().includes('indian institute of technology');
-      const isNIT = item.college_name.toLowerCase().includes('nit') || item.college_name.toLowerCase().includes('national institute of technology');
       const isIIIT = item.college_name.toLowerCase().includes('iiit') || item.college_name.toLowerCase().includes('information technology');
+      const isIIT = (item.college_name.toLowerCase().includes('iit') || item.college_name.toLowerCase().includes('indian institute of technology')) && !isIIIT;
+      const isNIT = item.college_name.toLowerCase().includes('nit') || item.college_name.toLowerCase().includes('national institute of technology');
       const matchesType = selectedCollegeType === 'All' ||
         (selectedCollegeType === 'IIT' && isIIT) ||
         (selectedCollegeType === 'NIT' && isNIT) ||
@@ -306,7 +306,7 @@ export default function RecommendationsList({
         <div className="filter-section">
           <span className="filter-label">College Type</span>
           <div className="pill-group">
-            {(userInputs.examType === 'Mains' ? ['All', 'NIT', 'IIIT'] : ['All', 'IIT']).map(type => (
+            {(userInputs.advRank ? ['All', 'IIT', 'NIT', 'IIIT'] : ['All', 'NIT', 'IIIT']).map(type => (
               <button
                 key={type}
                 className={`pill-btn ${selectedCollegeType === type ? 'active' : ''}`}
@@ -410,10 +410,21 @@ export default function RecommendationsList({
             <div className="badge-card">
               <Award className="badge-icon" size={18} />
               <div className="badge-info">
-                <span className="badge-label">Rank</span>
+                <span className="badge-label">{userInputs.advRank ? "Mains Rank" : "Rank"}</span>
                 <span className="badge-value">{userInputs.rank}</span>
               </div>
             </div>
+
+            {/* Advanced Rank Badge (if present) */}
+            {userInputs.advRank && (
+              <div className="badge-card">
+                <Award className="badge-icon" size={18} style={{ color: 'var(--primary-green)' }} />
+                <div className="badge-info">
+                  <span className="badge-label">Adv Rank</span>
+                  <span className="badge-value">{userInputs.advRank}</span>
+                </div>
+              </div>
+            )}
 
             {/* Category Badge */}
             <div className="badge-card">
@@ -546,7 +557,10 @@ export default function RecommendationsList({
             </div>
           ) : (
             filteredRecs.map((item, idx) => {
-              const prob = getProbabilityLabel(item.closing_rank, userInputs.rank);
+              const isIIIT = item.college_name.toLowerCase().includes('iiit') || item.college_name.toLowerCase().includes('information technology');
+              const itemIsIIT = (item.college_name.toLowerCase().includes('iit') || item.college_name.toLowerCase().includes('indian institute of technology')) && !isIIIT;
+              const studentRank = itemIsIIT ? (userInputs.advRank || userInputs.rank) : userInputs.rank;
+              const prob = getProbabilityLabel(item.closing_rank, studentRank);
 
               return (
                 <div className="rec-card" key={idx}>
@@ -721,14 +735,22 @@ export default function RecommendationsList({
             </div>
             
             <div className="stats-modal-body">
-              <div style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
-                <span className="prob-badge high" style={{ background: 'rgba(135, 255, 139, 0.1)', color: 'var(--primary-green)' }}>
-                  Category: {userInputs?.category || 'General'}
-                </span>
-                <span className="prob-badge" style={{ background: 'rgba(255, 255, 255, 0.05)', color: 'var(--text-secondary)' }}>
-                  Exam: {userInputs?.examType || 'Advanced'}
-                </span>
-              </div>
+              {(() => {
+                const isIIIT = selectedStatsItem.college_name.toLowerCase().includes('iiit') || selectedStatsItem.college_name.toLowerCase().includes('information technology');
+                const isIIT = (selectedStatsItem.college_name.toLowerCase().includes('iit') || selectedStatsItem.college_name.toLowerCase().includes('indian institute of technology')) && !isIIIT;
+                const examLabel = isIIT ? 'Advanced' : 'Mains';
+
+                return (
+                  <div style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
+                    <span className="prob-badge high" style={{ background: 'rgba(135, 255, 139, 0.1)', color: 'var(--primary-green)' }}>
+                      Category: {userInputs?.category || 'General'}
+                    </span>
+                    <span className="prob-badge" style={{ background: 'rgba(255, 255, 255, 0.05)', color: 'var(--text-secondary)' }}>
+                      Exam: {examLabel}
+                    </span>
+                  </div>
+                );
+              })()}
 
               <div className="stats-row-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '24px' }}>
                 <div className="stats-kpi-card" style={{ padding: '16px' }}>

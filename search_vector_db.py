@@ -172,8 +172,12 @@ def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: s
             return False
 
         allowed_keywords = []
-        if user_query.strip():
-            query_lower = user_query.lower() + " " + category.lower()
+        classifier_query = user_query.strip()
+        if not classifier_query and profile and profile.get("vector_query", "").strip():
+            classifier_query = profile["vector_query"].strip()
+
+        if classifier_query:
+            query_lower = classifier_query.lower() + " " + category.lower()
             has_software = query_contains_keywords(query_lower, ["software", "computer", "coding", "programming", "cse", "developer", "hackathon", "cs", "it"])
             has_circuital = query_contains_keywords(query_lower, ["circuital", "electrical", "electronics", "ece", "ee", "eee", "instrumentation", "vlsi", "ic design", "microelectronics", "semiconductor"])
             has_finance = query_contains_keywords(query_lower, ["finance", "fintech", "quant", "economics", "mathematics", "mnc"])
