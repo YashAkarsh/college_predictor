@@ -85,16 +85,20 @@ def calculate_hybrid_score(v_score: float, payload: dict, profile: dict) -> floa
 
     return score
 
-def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: str = "Advanced", homestate: str = "", user_query: str = ""):
-    eligible_branch_ids = (
-        crud.get_eligible_branch_ids(
-            db,
-            rank,
-            category,
-            exam_type=exam_type,
-            homestate=homestate
+def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: str = "Advanced", homestate: str = "", user_query: str = "", ignore_rank: bool = False):
+    if ignore_rank:
+        all_branches = crud.get_all_branches_with_cutoffs(db, category, exam_type=exam_type, homestate=homestate)
+        eligible_branch_ids = [item["branch"].id for item in all_branches]
+    else:
+        eligible_branch_ids = (
+            crud.get_eligible_branch_ids(
+                db,
+                rank,
+                category,
+                exam_type=exam_type,
+                homestate=homestate
+            )
         )
-    )
     if not eligible_branch_ids:
         return {
             "profile": profile or {},
@@ -145,7 +149,7 @@ def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: s
                     HasIdCondition(has_id=eligible_branch_ids)
                 ]
             ),
-            limit=250
+            limit=500 if ignore_rank else 250
         )
         scored_candidates = []
         for point in results.points:
@@ -165,10 +169,6 @@ def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: s
                         return True
             return False
 
-        # Dynamic keyword matching on query text
-        # ONLY apply branch-type filtering when the user explicitly typed a query.
-        # If user_query is empty (vector_query came from boolean enrichment only),
-        # skip branch filtering so all branch types (CS, Mech, Civil, etc.) pass through.
         allowed_keywords = []
         if user_query.strip():
             query_lower = user_query.lower() + " " + category.lower()
@@ -217,7 +217,7 @@ def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: s
             else:
                 filtered_candidates.append((point, final_score))
                 
-        top_candidates = filtered_candidates[:120]
+        top_candidates = filtered_candidates[:500] if ignore_rank else filtered_candidates[:120]
     
     recommendations = []
     for point, final_score in top_candidates:

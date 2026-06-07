@@ -61,6 +61,8 @@ def build_categorized_preference_list(db: Session, rank: int, category: str, pro
         college_name = branch.college.college_name
         branch_name = branch.branch_name
         is_ai_rec = (college_name, branch_name) in ai_recs_set
+        if not is_ai_rec:
+            continue
         
         if closing_rank < 0.7 * rank:
             cat = "Super Dream"
@@ -452,7 +454,8 @@ def export_choices(request: RecommendationRequest, db: Session = Depends(get_db)
         profile=profile,
         exam_type=request.exam_type,
         homestate=request.homestate,
-        user_query=request.query
+        user_query=request.query,
+        ignore_rank=True
     )
     recommended_list = res.get("recommendations", [])
 
