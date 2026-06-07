@@ -3,6 +3,7 @@ import PredictorForm from './components/PredictorForm';
 import RecommendationsList from './components/RecommendationsList';
 import QuestionnaireWizard from './components/QuestionnaireWizard';
 import StatsDashboardModal from './components/StatsDashboardModal';
+import LegalPage from './components/LegalPage';
 import { Sparkles, BarChart3, Lock } from 'lucide-react';
 import alphajeeLogo from './assets/logo.png';
 
@@ -16,6 +17,7 @@ const getSessionJSON = (key) => {
 
 export default function App() {
   const [view, setView] = useState(() => sessionStorage.getItem('bw_view') || 'form');
+  const [previousView, setPreviousView] = useState(() => sessionStorage.getItem('bw_prev_view') || 'form');
   const [loading, setLoading] = useState(false);
   const [userInputs, setUserInputs] = useState(() => getSessionJSON('bw_userInputs'));
   const [results, setResults] = useState(() => getSessionJSON('bw_results'));
@@ -31,6 +33,9 @@ export default function App() {
   useEffect(() => {
     sessionStorage.setItem('bw_view', view);
   }, [view]);
+  useEffect(() => {
+    sessionStorage.setItem('bw_prev_view', previousView);
+  }, [previousView]);
   useEffect(() => {
     if (userInputs) sessionStorage.setItem('bw_userInputs', JSON.stringify(userInputs));
   }, [userInputs]);
@@ -297,6 +302,11 @@ export default function App() {
           onCancel={() => setView('form')}
           onSkipAll={() => handleQuestionnaireSubmit(initialProfile)}
         />
+      ) : view === 'privacy' || view === 'terms' ? (
+        <LegalPage 
+          type={view} 
+          onBack={() => setView(previousView)} 
+        />
       ) : (
         <RecommendationsList
           results={results}
@@ -309,20 +319,30 @@ export default function App() {
         />
       )}
 
-      {}
+      {/* Modals */}
       <StatsDashboardModal
         isOpen={showStatsModal}
         onClose={() => setShowStatsModal(false)}
         token={token}
       />
 
-      {}
+      {/* Footer */}
       <footer className="footer">
-        <span>2026 BranchWise. MERITVERSE PVT LTD.</span>
+        <div className="footer-left" style={{ display: 'flex', flexDirection: 'column', gap: '4px', textAlign: 'left' }}>
+          <span>2026 BranchWise. MERITVERSE PVT LTD.</span>
+          <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Devs: Yash Akarsh and Samarth Ravishankar</span>
+        </div>
         <div className="footer-links">
-          <a href="#privacy" onClick={(e) => e.preventDefault()}>Privacy Policy</a>
-          <a href="#terms" onClick={(e) => e.preventDefault()}>Terms of Service</a>
-          <a href="#support" onClick={(e) => e.preventDefault()}>Contact Support</a>
+          <a href="#privacy" onClick={(e) => { 
+            e.preventDefault(); 
+            if (view !== 'privacy' && view !== 'terms') setPreviousView(view);
+            setView('privacy'); 
+          }}>Privacy Policy</a>
+          <a href="#terms" onClick={(e) => { 
+            e.preventDefault(); 
+            if (view !== 'privacy' && view !== 'terms') setPreviousView(view);
+            setView('terms'); 
+          }}>Terms of Service</a>
         </div>
       </footer>
     </div>
