@@ -54,6 +54,7 @@ Available fields to ask about:
 - infrastructure
 - diversity
 - location_proximity
+- branch_over_college (whether the student prioritizes branch/course choice over the college's brand/prestige)
 
 Return JSON only as a list of objects.
 
@@ -117,6 +118,7 @@ def extract_preferences(user_text: str,home_state: str):
     "infrastructure": false,
     "diversity": false,
     "location_proximity": false,
+    "branch_over_college": false,
     "vector_query": ""
     }}
 
@@ -137,7 +139,7 @@ def extract_preferences(user_text: str,home_state: str):
 
     I want a college with startup culture near Maharashtra.
 
-    6. CRITICAL RULE: Set a boolean field (such as startup_culture, coding_culture, research, placements, campus_life, hostel_quality, sports, extra_curriculars, infrastructure, diversity, location_proximity) to true ONLY if it is explicitly mentioned or directly requested in the student's preferences query. If a field is not explicitly mentioned, it MUST be set to false. Do not infer, assume, or extrapolate any preferences.
+    6. CRITICAL RULE: Set a boolean field (such as startup_culture, coding_culture, research, placements, campus_life, hostel_quality, sports, extra_curriculars, infrastructure, diversity, location_proximity, branch_over_college) to true ONLY if it is explicitly mentioned or directly requested in the student's preferences query. If a field is not explicitly mentioned, it MUST be set to false. Do not infer, assume, or extrapolate any preferences.
 
     7. CRITICAL RULE FOR BRANCH CATEGORIES: If the student specifies a specific branch group (e.g., "circuital branches", "circuital only", "cs only", etc.), do NOT expand it to include unrelated branch groups in vector_query. For example, if the student asks for "circuital branches", do NOT include "computer", "software", "IT", "cse", "cs" in the vector_query. Similarly, if they ask for "computer science" or "software", do NOT include circuital/electrical/electronics/mechanical keywords.
         """

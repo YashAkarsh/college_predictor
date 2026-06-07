@@ -136,7 +136,7 @@ def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: s
                         "nirf_rank": branch.college.nirf_rank
                     }
                 )
-            recommendations.sort(key=lambda x: x["closing_rank"])
+            recommendations.sort(key=lambda x: x["closing_rank"] if x["closing_rank"] is not None else float('inf'))
         return {
             "profile": profile or {},
             "recommendations": recommendations
@@ -208,6 +208,9 @@ def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: s
             if "circuital" in query_lower:
                 specific_allowed.extend(["electrical", "electronics", "ece", "ee", "eee", "instrumentation", "ic", "vlsi", "microelectronics", "telecommunication"])
 
+            if query_contains_keywords(query_lower, ["core", "core branches", "core engineering"]):
+                specific_allowed.extend(["mechanical", "civil", "electrical", "chemical", "production", "industrial", "metallurgical", "metallurgy", "materials", "aerospace", "aeronautical", "mining", "ceramic", "textile", "physics", "environmental", "biotech", "biotechnology", "bio", "ee", "eee", "ocean", "naval", "agricultural", "food", "petroleum", "geological", "geophysics"])
+
             if specific_allowed:
                 allowed_keywords = list(set(specific_allowed))
             
@@ -262,7 +265,7 @@ def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: s
                 "nirf_rank": branch.college.nirf_rank
             }
         )
-    recommendations.sort(key=lambda x: x["closing_rank"])
+    recommendations.sort(key=lambda x: x["closing_rank"] if x["closing_rank"] is not None else float('inf'))
     return {
         "profile": profile,
         "recommendations": recommendations

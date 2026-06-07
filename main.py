@@ -378,6 +378,7 @@ def recommend_colleges(request: RecommendationRequest,db: Session = Depends(get_
             "infrastructure": False,
             "diversity": False,
             "location_proximity": False,
+            "branch_over_college": False,
             "vector_query": ""
         }
     else:
@@ -440,6 +441,7 @@ def generate_questions(request: FollowupRequest, authorization: str = Header(Non
             "infrastructure": False,
             "diversity": False,
             "location_proximity": False,
+            "branch_over_college": False,
             "vector_query": ""
         }
         questions = generate_followup_questions(blank_profile)
@@ -498,6 +500,7 @@ def export_choices(request: RecommendationRequest, db: Session = Depends(get_db)
             "infrastructure": False,
             "diversity": False,
             "location_proximity": False,
+            "branch_over_college": False,
             "vector_query": ""
         }
     else:
