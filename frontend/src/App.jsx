@@ -174,6 +174,7 @@ export default function App() {
       exam_type: inputs.examType || "Mains",
       profile: profileObj
     };
+    console.log("[App] Fetch recommendations payload:", payload);
 
     try {
       const response = await fetch(`/api/recommend`, {
@@ -190,6 +191,7 @@ export default function App() {
       }
 
       const data = await response.json();
+      console.log("[App] Fetch recommendations response:", data);
       setResults(data);
       setView('results');
     } catch (error) {
