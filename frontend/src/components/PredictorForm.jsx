@@ -9,7 +9,7 @@ const INDIAN_STATES = [
   "Uttarakhand", "West Bengal"
 ];
 
-export default function PredictorForm({ onSubmit, loading, user, onSignIn, authLoading, bypassLogin, onToggleBypass }) {
+export default function PredictorForm({ onSubmit, loading, user, onSignIn, authLoading }) {
   const [rank, setRank] = useState('');
   const [category, setCategory] = useState('General');
   const [homeState, setHomeState] = useState('');
@@ -148,7 +148,7 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
 
         <p className="card-footer-note">The predictions are based on 2025 and 2024 data</p>
 
-        {!user && !bypassLogin && (
+        {!user && (
           <div className="login-overlay-container">
             <div className="login-overlay-card">
               <div className="lock-icon-wrapper">
@@ -165,14 +165,6 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
                 disabled={authLoading}
               >
                 {authLoading ? 'Redirecting...' : <>Sign In <span className="hide-mobile">with AlphaJEE</span></>}
-              </button>
-              <button 
-                type="button"
-                className="bypass-dev-btn" 
-                onClick={() => onToggleBypass(true)}
-                style={{ width: '100%', background: 'transparent', color: '#a78bfa', border: '1px dashed rgba(167, 139, 250, 0.4)', padding: '10px', borderRadius: '8px', cursor: 'pointer', fontSize: '13px', marginTop: '12px', fontWeight: '500', transition: 'var(--transition)' }}
-              >
-                Bypass Login (Dev Mode)
               </button>
             </div>
           </div>

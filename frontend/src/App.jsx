@@ -209,12 +209,6 @@ export default function App() {
     await handleFetchRecommendations(updatedInputs, null);
   };
 
-  const [bypassLogin, setBypassLogin] = useState(localStorage.getItem('alpha_bypass_login') === 'true');
-
-  const handleToggleBypass = (val) => {
-    localStorage.setItem('alpha_bypass_login', val ? 'true' : 'false');
-    setBypassLogin(val);
-  };
 
   const isDev = user && (
     user.email?.endsWith('@alphajee.com') ||
@@ -232,23 +226,10 @@ export default function App() {
           <span>Branch<span className="logo-highlight">Wise</span> <span style={{ fontSize: '11px', fontWeight: '400', color: 'var(--text-muted)', marginLeft: '4px' }}>By AlphaJEE</span></span>
         </div>
         <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          {bypassLogin && (
-            <span 
-              className="dev-bypass-badge"
-              style={{ fontSize: '11px', background: 'rgba(167, 139, 250, 0.1)', color: '#a78bfa', border: '1px solid rgba(167, 139, 250, 0.2)', padding: '4px 8px', borderRadius: '12px', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '6px' }}
-            >
-              Bypass <span className="hide-mobile">Active</span>
-              <button 
-                onClick={() => handleToggleBypass(false)}
-                style={{ background: 'none', border: 'none', color: '#ff5e97', cursor: 'pointer', fontSize: '10px', padding: '0', display: 'inline-flex', alignSelf: 'center', fontWeight: '700' }}
-              >
-                [Restore]
-              </button>
-            </span>
-          )}
+
           {user ? (
             <div className="user-profile-menu" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              {(isDev || bypassLogin) && (
+              {isDev && (
                 <button className="stats-dashboard-trigger-btn" onClick={() => setShowStatsModal(true)}>
                   <BarChart3 size={16} /> <span className="hide-mobile">Dashboard</span>
                 </button>
@@ -268,11 +249,7 @@ export default function App() {
             </div>
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              {bypassLogin && (
-                <button className="stats-dashboard-trigger-btn" onClick={() => setShowStatsModal(true)}>
-                  <BarChart3 size={16} /> <span className="hide-mobile">Dashboard</span>
-                </button>
-              )}
+
               <button className="sign-in-btn" onClick={handleSignIn} disabled={authLoading}>
                 {authLoading ? 'Signing In...' : <>Sign In <span className="hide-mobile">with AlphaJEE</span></>}
               </button>
@@ -296,8 +273,6 @@ export default function App() {
           user={user}
           onSignIn={handleSignIn}
           authLoading={authLoading}
-          bypassLogin={bypassLogin}
-          onToggleBypass={handleToggleBypass}
         />
       ) : view === 'questionnaire' ? (
         <QuestionnaireWizard
