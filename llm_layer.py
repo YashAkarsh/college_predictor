@@ -39,6 +39,9 @@ ONLY ask about fields that are still unclear or set to false/empty in the profil
 Ensure that the final output has AT LEAST 5 questions and AT MOST 10 questions.
 Be a bit love flirtatious with emojis use keywords like (darling, baby) etc etc but don't overuse these words.
 
+For each follow-up question, instead of generic yes/no options, you MUST generate highly customized options tailored to the specific field/question.
+Specifically, return a custom "yes_title" and "yes_desc" (representing the choice where the student cares about/prefers this option, setting the field to true) and a custom "no_title" and "no_desc" (representing the choice where the student does not care about/prefers not to prioritize this, keeping/setting the field to false).
+
 Available fields to ask about:
 - coding_culture
 - startup_culture
@@ -58,11 +61,19 @@ Example:
 [
   {{
     "field": "research",
-    "question": "How important are research opportunities and projects to you?"
+    "question": "How important are research opportunities and projects to you, darling?",
+    "yes_title": "Yes, research is my passion",
+    "yes_desc": "I want to publish papers and work on projects with professors.",
+    "no_title": "No, not a major focus",
+    "no_desc": "I want to prioritize placements and coding/industry skills instead."
   }},
   {{
     "field": "extra_curriculars",
-    "question": "Are you interested in participating in student clubs and cultural festivals?"
+    "question": "Are you interested in participating in student clubs and cultural festivals, baby?",
+    "yes_title": "Yes, I want active campus life",
+    "yes_desc": "I'd love to join clubs, plan fests, and organize cultural activities.",
+    "no_title": "No, I prefer peace",
+    "no_desc": "I want to focus on my academics and avoid crowded events."
   }}
 ]
 """
@@ -155,22 +166,39 @@ def extract_preferences(user_text: str,home_state: str):
 
     return json.loads(text)
 
-def generate_recommendation_explanation(profile: dict, top_choice: dict) -> str:
+def generate_multiple_explanations(profile: dict, choices: list) -> dict:
     prompt = f"""
 You are a friendly, college counselor who explains in a warm way.
 
 Student preferences:
 {json.dumps(profile, indent=2)}
 
-Top Recommended option details:
-{json.dumps(top_choice, indent=2)}
+Here are the top recommended options:
+{json.dumps(choices, indent=2)}
 
-Write a very short explanation (exactly 1 or 2 short sentences, max 30-40 words) explaining why this top choice matches the student's preferences.
-CRITICAL: You MUST be extremely specific. If the student has preferences for things like fests, clubs, sports, or startups, look at the top choice's metadata (student_clubs, sports_infrastructure, startups, incubation_center) and mention specific ones by name (e.g. a specific club name, sports facility, or startup/incubator name) to prove why this college fits!
+For each option, write a very short explanation (exactly 1 or 2 short sentences, max 30-40 words) explaining why this choice matches the student's preferences.
+CRITICAL: You MUST be extremely specific. Look at each choice's metadata (student_clubs, sports_infrastructure, startups, incubation_center) and mention specific ones by name (e.g. a specific club name, sports facility, or startup/incubator name) to prove why this college fits!
 Keep the message crisp, short, and highly particular. Use 1 or 2 emojis.
+
+Return the result as a JSON object mapping the key (formatted exactly as "College Name | Branch Name") to its explanation string.
+
+Example:
+{{
+  "IIT Kanpur | Electrical Engineering": "This is a great match because... 🚀",
+  "IIT Kharagpur | Electronics Engineering": "This fits because... 🎨"
+}}
 """
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=prompt
-    )
-    return response.text.strip()
+    try:
+        response = client.models.generate_content(
+            model=MODEL_NAME,
+            contents=prompt
+        )
+        text = response.text.strip()
+        text = re.sub(r"^```json\s*", "", text, flags=re.IGNORECASE)
+        text = re.sub(r"^```\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+        text = text.strip()
+        return json.loads(text)
+    except Exception as e:
+        print(f"Error generating multiple explanations: {e}")
+        return {}

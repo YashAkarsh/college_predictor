@@ -178,29 +178,38 @@ def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: s
 
         if classifier_query:
             query_lower = classifier_query.lower() + " " + category.lower()
-            has_software = query_contains_keywords(query_lower, ["software", "computer", "coding", "programming", "cse", "developer", "hackathon", "cs", "it"])
-            has_circuital = query_contains_keywords(query_lower, ["circuital", "electrical", "electronics", "ece", "ee", "eee", "instrumentation", "vlsi", "ic design", "microelectronics", "semiconductor"])
-            has_finance = query_contains_keywords(query_lower, ["finance", "fintech", "quant", "economics", "mathematics", "mnc"])
             
-            has_mechanical = query_contains_keywords(query_lower, ["mechanical", "aerospace", "mechatronics", "robotics"])
-            has_civil = "civil" in query_lower
-            has_chemical = "chemical" in query_lower
-            has_biotech = query_contains_keywords(query_lower, ["biotech", "bio", "bioinformatics", "biosciences", "bioengineering", "biotechnology", "biology"])
+            specific_allowed = []
             
-            if has_software:
-                allowed_keywords.extend(["computer", "cse", "software", "artificial", "data science", "machine learning", "computational", "computing", "mathematics", "mnc", "information"])
-            if has_circuital:
-                allowed_keywords.extend(["electrical", "electronics", "ece", "ee", "instrumentation", "ic", "vlsi", "microelectronics", "telecommunication"])
-            if has_finance:
-                allowed_keywords.extend(["finance", "quantitative", "fintech", "economics", "mathematics", "mnc"])
-            if has_mechanical:
-                allowed_keywords.extend(["mechanical", "aerospace", "mechatronics", "robotics", "automotive"])
-            if has_civil:
-                allowed_keywords.extend(["civil", "infrastructure", "construction"])
-            if has_chemical:
-                allowed_keywords.extend(["chemical", "biochemical", "petroleum"])
-            if has_biotech:
-                allowed_keywords.extend(["biotech", "bio", "biosciences", "biomedical"])
+            if query_contains_keywords(query_lower, ["cse", "computer", "cs", "software", "coding", "programming", "developer", "it", "information technology"]):
+                specific_allowed.extend(["computer", "cse", "software", "artificial", "data science", "machine learning", "computational", "computing", "information"])
+            
+            if query_contains_keywords(query_lower, ["ece", "electronics", "telecommunication", "vlsi", "ic design", "microelectronics"]):
+                specific_allowed.extend(["electronics", "ece", "ic", "vlsi", "microelectronics", "telecommunication"])
+                
+            if query_contains_keywords(query_lower, ["ee", "eee", "electrical"]):
+                specific_allowed.extend(["electrical", "ee", "eee"])
+                
+            if query_contains_keywords(query_lower, ["finance", "fintech", "quant", "economics", "mathematics", "mnc"]):
+                specific_allowed.extend(["finance", "quantitative", "fintech", "economics", "mathematics", "mnc"])
+
+            if query_contains_keywords(query_lower, ["mechanical", "mech", "aerospace", "mechatronics", "robotics"]):
+                specific_allowed.extend(["mechanical", "aerospace", "mechatronics", "robotics", "automotive"])
+
+            if "civil" in query_lower:
+                specific_allowed.extend(["civil", "infrastructure", "construction"])
+
+            if "chemical" in query_lower:
+                specific_allowed.extend(["chemical", "biochemical", "petroleum"])
+
+            if query_contains_keywords(query_lower, ["biotech", "biotechnology", "bio", "biomedical", "biosciences"]):
+                specific_allowed.extend(["biotech", "bio", "biosciences", "biomedical"])
+
+            if "circuital" in query_lower:
+                specific_allowed.extend(["electrical", "electronics", "ece", "ee", "eee", "instrumentation", "ic", "vlsi", "microelectronics", "telecommunication"])
+
+            if specific_allowed:
+                allowed_keywords = list(set(specific_allowed))
             
         def branch_matches_keywords(branch_name: str, allowed_keywords: list) -> bool:
             name_lower = branch_name.lower()

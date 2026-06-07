@@ -19,7 +19,7 @@ from models import College, Branch, UserSearch
 import crud
 from schemas import RecommendationRequest,FollowupRequest
 from search_vector_db import recommend
-from llm_layer import extract_preferences,generate_followup_questions,generate_recommendation_explanation
+from llm_layer import extract_preferences,generate_followup_questions,generate_multiple_explanations
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
@@ -397,25 +397,28 @@ def recommend_colleges(request: RecommendationRequest,db: Session = Depends(get_
         adv_rank=request.adv_rank
     )
     
-    top_choice = res.get("recommendations", [])[0] if res.get("recommendations") else None
-    if top_choice and (profile.get("vector_query", "").strip() or any(profile.get(k) for k in profile if isinstance(profile[k], bool) and profile[k])):
-        db_college = db.query(College).filter(College.college_name == top_choice["college_name"]).first()
-        college_metadata = load_college_json(db_college.id) if db_college else {}
+    recommendations = res.get("recommendations", [])[:3]
+    explanations = {}
+    if recommendations and (profile.get("vector_query", "").strip() or any(profile.get(k) for k in profile if isinstance(profile[k], bool) and profile[k])):
+        choices_metadata = []
+        for rec in recommendations:
+            db_college = db.query(College).filter(College.college_name == rec["college_name"]).first()
+            college_metadata = load_college_json(db_college.id) if db_college else {}
+            choices_metadata.append({
+                "college_name": rec["college_name"],
+                "branch_name": rec["branch_name"],
+                "avg_ctc": rec["avg_ctc"],
+                "closing_rank": rec["closing_rank"],
+                "student_clubs": college_metadata.get("student_clubs", []),
+                "sports_infrastructure": college_metadata.get("sports_infrastructure", []),
+                "incubation_center": college_metadata.get("incubation_center_name"),
+                "startups": college_metadata.get("notable_startups", [])
+            })
+            
+        explanations = generate_multiple_explanations(profile, choices_metadata)
         
-        explanation = generate_recommendation_explanation(profile, {
-            "college_name": top_choice["college_name"],
-            "branch_name": top_choice["branch_name"],
-            "avg_ctc": top_choice["avg_ctc"],
-            "closing_rank": top_choice["closing_rank"],
-            "student_clubs": college_metadata.get("student_clubs", []),
-            "sports_infrastructure": college_metadata.get("sports_infrastructure", []),
-            "incubation_center": college_metadata.get("incubation_center_name"),
-            "startups": college_metadata.get("notable_startups", [])
-        })
-    else:
-        explanation = ""
-        
-    res["ai_explanation"] = explanation
+    res["ai_explanations"] = explanations
+    res["ai_explanation"] = list(explanations.values())[0] if explanations else ""
     return res
 
 

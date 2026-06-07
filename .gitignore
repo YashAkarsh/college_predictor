@@ -13,6 +13,7 @@ env/
 
 # Local database and vector storage data
 qdrant_data/
+qdrant_storage/
 Colleges_data/
 Old-data/
 *.db

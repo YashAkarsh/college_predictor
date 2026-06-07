@@ -104,8 +104,8 @@ export default function QuestionnaireWizard({
               >
                 <div className="option-glow"></div>
                 <div className="option-indicator"></div>
-                <span className="option-title">Yes, absolutely</span>
-                <span className="option-desc">This is important for my college experience</span>
+                <span className="option-title">{currentQuestion.yes_title || "Yes, absolutely"}</span>
+                <span className="option-desc">{currentQuestion.yes_desc || "This is important for my college experience"}</span>
               </button>
 
               <button 
@@ -115,8 +115,8 @@ export default function QuestionnaireWizard({
               >
                 <div className="option-glow"></div>
                 <div className="option-indicator"></div>
-                <span className="option-title">No, not critical</span>
-                <span className="option-desc">I am okay with this being optional or absent</span>
+                <span className="option-title">{currentQuestion.no_title || "No, not critical"}</span>
+                <span className="option-desc">{currentQuestion.no_desc || "I am okay with this being optional or absent"}</span>
               </button>
             </div>
 

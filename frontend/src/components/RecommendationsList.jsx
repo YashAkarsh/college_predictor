@@ -33,7 +33,14 @@ export default function RecommendationsList({
   const [sortBy, setSortBy] = useState('cutoff');
   const [isFiltersExpanded, setIsFiltersExpanded] = useState(false);
   const [prefText, setPrefText] = useState(userInputs?.preferences || '');
-  const [showTopChoiceExplanation, setShowTopChoiceExplanation] = useState(false);
+  const [expandedExplanations, setExpandedExplanations] = useState({});
+
+  const toggleExplanation = (key) => {
+    setExpandedExplanations(prev => ({
+      ...prev,
+      [key]: !prev[key]
+    }));
+  };
 
   React.useEffect(() => {
     setPrefText(userInputs?.preferences || '');
@@ -574,14 +581,14 @@ export default function RecommendationsList({
                     <div className="college-details">
                       <span className="college-name">
                         {item.college_name}
-                        {originalTopChoice && item.college_name === originalTopChoice.college_name && item.branch_name === originalTopChoice.branch_name && results?.ai_explanation && (
+                        {results?.ai_explanations?.[item.college_name + ' | ' + item.branch_name] && (
                           <button
-                            className={`info-toggle-btn ${showTopChoiceExplanation ? 'active' : ''}`}
+                            className={`info-toggle-btn ${expandedExplanations[item.college_name + ' | ' + item.branch_name] ? 'active' : ''}`}
                             onClick={(e) => {
                               e.stopPropagation();
-                              setShowTopChoiceExplanation(!showTopChoiceExplanation);
+                              toggleExplanation(item.college_name + ' | ' + item.branch_name);
                             }}
-                            title="Why is this my top choice?"
+                            title="Why is this matching my preferences?"
                           >
                             <Sparkles size={10} style={{ marginRight: '4px' }} />
                             Why this?
@@ -625,10 +632,10 @@ export default function RecommendationsList({
                   </div>
 
                   {}
-                  {originalTopChoice && item.college_name === originalTopChoice.college_name && item.branch_name === originalTopChoice.branch_name && showTopChoiceExplanation && results?.ai_explanation && (
+                  {results?.ai_explanations?.[item.college_name + ' | ' + item.branch_name] && expandedExplanations[item.college_name + ' | ' + item.branch_name] && (
                     <div className="top-choice-explanation">
                       <Sparkles size={14} className="text-green animate-pulse" style={{ flexShrink: 0, marginTop: '2px', color: '#87FF8B' }} />
-                      <p>{results.ai_explanation}</p>
+                      <p>{results.ai_explanations[item.college_name + ' | ' + item.branch_name]}</p>
                     </div>
                   )}
                 </div>
