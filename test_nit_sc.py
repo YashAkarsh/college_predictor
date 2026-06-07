@@ -12,7 +12,7 @@ def main():
         ).count()
         print("Total NIT/IIIT colleges in DB:", nits_count)
         
-        # Query any cutoffs in NITs
+        
         any_cutoffs = (
             db.query(BranchCutoff)
             .join(Branch, BranchCutoff.branch_id == Branch.id)

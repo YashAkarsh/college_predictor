@@ -1,8 +1,4 @@
-#!/bin/bash
-# =============================================================
-#  BranchWise — First-time data initialization script
-#  Run this AFTER `docker compose up -d` on a fresh deployment
-# =============================================================
+
 
 set -e
 
