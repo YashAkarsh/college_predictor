@@ -520,7 +520,7 @@ def export_choices(request: RecommendationRequest, db: Session = Depends(get_db)
         io.BytesIO(csv_data.encode("utf-8")),
         media_type="text/csv",
         headers={
-            "Content-Disposition": "attachment; filename=josaa_choice_filling_list.csv"
+            "Content-Disposition": "attachment; filename=alphajee_josaa_choice_list.csv"
         }
     )
 

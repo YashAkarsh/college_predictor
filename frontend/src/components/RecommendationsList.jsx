@@ -89,7 +89,7 @@ export default function RecommendationsList({
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `josaa_choice_filling_list_${userInputs.rank}.csv`;
+      a.download = `alphajee_josaa_choice_list.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
