@@ -33,7 +33,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Custom Scrollbar */
+
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -51,7 +51,7 @@ body {
   background: var(--text-muted);
 }
 
-/* Base Layout Classes */
+
 .app-container {
   min-height: 100vh;
   display: flex;
@@ -132,7 +132,7 @@ body {
   color: var(--text-secondary);
 }
 
-/* Predictor Page Layout */
+
 .predictor-main {
   flex: 1;
   display: flex;
@@ -173,7 +173,7 @@ body {
   letter-spacing: -0.5px;
 }
 
-/* Form Styles */
+
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -220,7 +220,7 @@ textarea:focus {
   box-shadow: 0 0 8px var(--primary-green-glow);
 }
 
-/* Gender Selector Toggle */
+
 .gender-selector {
   display: flex;
   background: var(--input-bg);
@@ -247,7 +247,7 @@ textarea:focus {
   color: #000;
 }
 
-/* Custom Checkbox */
+
 .checkbox-group {
   display: flex;
   align-items: flex-start;
@@ -294,7 +294,7 @@ textarea:focus {
   margin-top: 2px;
 }
 
-/* Main Action Button */
+
 .action-btn {
   width: 100%;
   background: var(--primary-green);
@@ -331,7 +331,7 @@ textarea:focus {
   margin-top: 16px;
 }
 
-/* Recommendations Layout */
+
 .results-container {
   flex: 1;
   display: flex;
@@ -450,7 +450,7 @@ textarea:focus {
   box-shadow: 0 4px 12px var(--primary-green-glow);
 }
 
-/* Results Content Area */
+
 .results-content {
   flex: 1;
   padding: 40px;
@@ -536,7 +536,7 @@ textarea:focus {
   border-color: var(--primary-green);
 }
 
-/* Search Bar */
+
 .search-wrapper {
   position: relative;
   width: 100%;
@@ -560,7 +560,7 @@ textarea:focus {
   color: var(--text-muted);
 }
 
-/* Quick Filter Badges */
+
 .quick-tags {
   display: flex;
   align-items: center;
@@ -593,7 +593,7 @@ textarea:focus {
   color: var(--text-primary);
 }
 
-/* Recommendation Cards List */
+
 .recommendations-card-container {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
@@ -601,7 +601,7 @@ textarea:focus {
   overflow: hidden;
   max-height: 85vh;
   overflow-y: auto;
-  /* box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); */
+  
 }
 
 .recommendations-card-container::-webkit-scrollbar {
@@ -726,26 +726,26 @@ textarea:focus {
   border-radius: 20px;
   font-size: 9px;
   font-weight: 800;
-  /* text-transform: uppercase; */
+  
   letter-spacing: 0.5px;
 }
 
 .prob-badge.high {
   background: rgba(135, 255, 139, 0.5);
   color: white;
-  /* border: 1px solid rgba(135, 255, 139, 0.2); */
+  
 }
 
 .prob-badge.medium {
   background: rgba(255, 179, 102, 0.5);
   color: #ffffff;
-  /* border: 1px solid rgba(255, 179, 102, 0.2); */
+  
 }
 
 .prob-badge.low {
   background: rgba(255, 102, 102, 0.5);
   color: #ffffff;
-  /* border: 1px solid rgba(255, 102, 102, 0.2); */
+  
 }
 
 .stats-cell {
@@ -780,7 +780,7 @@ textarea:focus {
   text-shadow: 0 0 6px var(--primary-green-glow-strong);
 }
 
-/* Feature Grid at the Bottom */
+
 .features-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -835,7 +835,7 @@ textarea:focus {
   margin-top: 16px;
 }
 
-/* Loading State styles */
+
 .loader-wrapper {
   display: flex;
   flex-direction: column;
@@ -871,7 +871,7 @@ textarea:focus {
   }
 }
 
-/* Base Styles for New Responsive Elements */
+
 .sidebar-close-btn {
   display: none;
   background: transparent;
@@ -988,7 +988,7 @@ textarea:focus {
   box-shadow: 0 0 8px rgba(255, 138, 138, 0.15);
 }
 
-/* Custom Responsive Styles */
+
 @media (max-width: 900px) {
   .results-container {
     flex-direction: column;
@@ -1026,7 +1026,7 @@ textarea:focus {
   }
 }
 
-/* Custom Select and Sort styles */
+
 .filter-select {
   width: 100%;
   padding: 10px 14px;
@@ -1079,7 +1079,7 @@ textarea:focus {
   border-color: var(--primary-green);
 }
 
-/* Questionnaire Wizard Styles */
+
 .questionnaire-card {
   max-width: 640px !important;
   display: flex;
@@ -1134,7 +1134,7 @@ textarea:focus {
 
 .question-field-badge {
   background-color: #87FF8B;
-  /* border: 1px solid rgba(135, 255, 139, 0.15); */
+  
   color: black;
   font-size: 11px;
   font-weight: 700;
@@ -1354,7 +1354,7 @@ textarea:focus {
   color: var(--text-muted);
 }
 
-/* AI Insights Explanation Card */
+
 .ai-explanation-card {
   background: rgba(135, 255, 139, 0.02);
   border: 1px solid rgba(135, 255, 139, 0.15);
@@ -1408,7 +1408,7 @@ textarea:focus {
   }
 }
 
-/* Results Action Banner & Disclaimer styles */
+
 .results-action-banner {
   display: flex;
   justify-content: space-between;
@@ -1471,7 +1471,7 @@ textarea:focus {
   transform: translateY(0);
 }
 
-/* Viewport Adjustments: Max-width 768px (Tablets / Mobile Landscape) */
+
 @media (max-width: 768px) {
   .header {
     padding: 0 16px !important;
@@ -1527,7 +1527,7 @@ textarea:focus {
     width: 100% !important;
   }
 
-  /* Transform table grid to responsive card blocks */
+  
   .rec-header-row {
     display: none !important;
   }
@@ -1546,7 +1546,7 @@ textarea:focus {
   .branch-cell {
     grid-column: span 2 !important;
     padding-left: 56px !important;
-    /* Align content nicely with college name text */
+    
   }
 
   .probability-cell {
@@ -1608,10 +1608,10 @@ textarea:focus {
   }
 }
 
-/* Viewport Adjustments: Max-width 600px (Mobile Portrait) */
+
 @media (max-width: 600px) {
 
-  /* Forms & Predictor Card */
+  
   .predictor-main {
     padding: 20px 12px !important;
   }
@@ -1636,7 +1636,7 @@ textarea:focus {
     grid-column: span 1 !important;
   }
 
-  /* Questionnaire Wizard options stacking */
+  
   .options-grid {
     grid-template-columns: 1fr !important;
     gap: 12px !important;
@@ -1673,7 +1673,7 @@ textarea:focus {
     gap: 8px !important;
   }
 
-  /* Search and sort stacking */
+  
   .search-sort-row {
     flex-direction: column !important;
     align-items: stretch !important;
@@ -1698,7 +1698,7 @@ textarea:focus {
     flex: 1 !important;
   }
 
-  /* Feature bottom boxes scaling */
+  
   .feature-box {
     padding: 20px !important;
     gap: 12px !important;
@@ -1721,7 +1721,7 @@ textarea:focus {
     gap: 8px !important;
   }
 
-  /* Align probability cell with branch-cell on mobile */
+  
   .probability-cell {
     padding-left: 56px !important;
   }
@@ -1730,7 +1730,7 @@ textarea:focus {
     flex-shrink: 0 !important;
   }
 
-  /* Stats Modal Mobile adjustments */
+  
   .stats-modal-body {
     padding: 16px !important;
   }
@@ -1764,7 +1764,7 @@ textarea:focus {
   }
 }
 
-/* Viewport Adjustments: Max-width 500px (Extra Small Mobile Devices) */
+
 @media (max-width: 500px) {
   .exam-type-btn {
     height: 42px !important;
@@ -1793,7 +1793,7 @@ textarea:focus {
   }
 }
 
-/* Right Sidebar AI Panel */
+
 .right-panel {
   width: 320px;
   border-left: 1px solid rgba(255, 255, 255, 0.03);
@@ -1807,7 +1807,7 @@ textarea:focus {
 
 .ai-tag {
   background: #87FF8B;
-  /* border: 1px solid rgba(135, 255, 139, 0.15); */
+  
   color: black;
   padding: 4px 10px;
   border-radius: 6px;
@@ -1834,7 +1834,7 @@ textarea:focus {
   box-shadow: 0 4px 12px var(--primary-green-glow-strong);
 }
 
-/* Info Sparkles Toggle Button for Top Choice */
+
 .info-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -1860,7 +1860,7 @@ textarea:focus {
   box-shadow: 0 0 8px var(--primary-green-glow);
 }
 
-/* Inline top choice explanation box */
+
 .top-choice-explanation {
   grid-column: span 5;
   background: rgba(135, 255, 139, 0.02);
@@ -1881,7 +1881,7 @@ textarea:focus {
   margin: 0;
 }
 
-/* New columns cells */
+
 .rank-25-cell,
 .rank-24-cell {
   font-size: 13.5px;
@@ -1926,7 +1926,7 @@ textarea:focus {
   }
 }
 
-/* Category Section Header */
+
 .category-section-header {
   padding: 24px 24px 12px 24px;
   background: rgba(255, 255, 255, 0.02);
@@ -1992,7 +1992,7 @@ textarea:focus {
   color: var(--text-secondary);
 }
 
-/* Category Badge inside Card */
+
 .category-badge {
   padding: 2px 8px;
   border-radius: 4px;
@@ -2032,7 +2032,7 @@ textarea:focus {
   border: 1px solid rgba(6, 182, 212, 0.3);
 }
 
-/* AI Recommendation Glow border for premium cards */
+
 .rec-card.ai-highlighted {
   border-left: 3px solid var(--primary-green) !important;
   background: rgba(135, 255, 139, 0.01);
@@ -2042,7 +2042,7 @@ textarea:focus {
   background: rgba(135, 255, 139, 0.02);
 }
 
-/* Stats Dashboard Modal */
+
 .stats-modal-overlay {
   position: fixed;
   top: 0;
@@ -2135,7 +2135,7 @@ textarea:focus {
   flex: 1;
 }
 
-/* Loading & Error States */
+
 .stats-loading, .stats-error {
   display: flex;
   flex-direction: column;
@@ -2161,7 +2161,7 @@ textarea:focus {
   background: #76e07a;
 }
 
-/* KPI Cards Grid */
+
 .stats-kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -2218,7 +2218,7 @@ textarea:focus {
   margin-top: 2px;
 }
 
-/* Main Details Layout Grid */
+
 .stats-details-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2264,7 +2264,7 @@ textarea:focus {
   gap: 16px;
 }
 
-/* Distributions */
+
 .distribution-list {
   display: flex;
   flex-direction: column;
@@ -2309,7 +2309,7 @@ textarea:focus {
 .progress-bar-fill.blue { background: linear-gradient(90deg, #60a5fa, #3b82f6); }
 .progress-bar-fill.yellow { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
 
-/* Placement Metrics List */
+
 .placement-list {
   display: flex;
   flex-direction: column;
@@ -2392,7 +2392,7 @@ textarea:focus {
   padding: 12px 0;
 }
 
-/* User Profile Menu inside Header */
+
 .user-profile-menu {
   display: flex;
   align-items: center;
@@ -2442,7 +2442,7 @@ textarea:focus {
   display: inline;
 }
 
-/* Login Overlay Container */
+
 .login-overlay-container {
   position: absolute;
   top: 0;
@@ -2459,7 +2459,7 @@ textarea:focus {
   padding: 24px !important;
 }
 
-/* Login Overlay Card */
+
 .login-overlay-card {
   background: #0d0f11 !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -2512,7 +2512,7 @@ textarea:focus {
   }
 }
 
-/* Animations */
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }

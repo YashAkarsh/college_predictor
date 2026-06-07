@@ -24,14 +24,14 @@ load_dotenv()
 
 
 def load_college_json(college_id: int):
-    # Find folder starting with "{college_id}_" in Colleges_data
+    
     if not os.path.exists("Colleges_data"):
         return {}
     for folder in os.listdir("Colleges_data"):
         if folder.startswith(f"{college_id}_"):
             parts = folder.split("_")
             json_name = "_".join(parts[1:]) + ".json"
-            # Search for this file inside structured_json
+            
             for root, dirs, files in os.walk("structured_json"):
                 if json_name in files:
                     try:
@@ -135,7 +135,7 @@ app.add_middleware(
 )
 
 
-# In-memory cache for token validation
+
 token_cache = {}
 
 def get_user_from_token(token: str) -> dict | None:
@@ -301,7 +301,7 @@ def recommend_colleges(request: RecommendationRequest,db: Session = Depends(get_
     )
     if request.profile:
         profile = request.profile
-        # Enrich vector query based on the boolean answers from the AI questionnaire
+        
         keywords_to_add = []
         if profile.get("extra_curriculars"):
             keywords_to_add.append("cultural fests student clubs societies extra-curricular activities events fests")
@@ -499,7 +499,7 @@ def export_choices(request: RecommendationRequest, db: Session = Depends(get_db)
         "Placement %"
     ])
     
-    # Write data rows
+    
     for idx, choice in enumerate(choices_to_export):
         writer.writerow([
             idx + 1,
@@ -572,7 +572,7 @@ def get_global_statistics(db: Session = Depends(get_db), authorization: str = He
             } for col in top_colleges
         ]
         
-        # 6. Top 5 Branches by placement average package
+        
         top_branches = db.query(Branch).filter(Branch.average_ctc_lpa != None).order_by(Branch.average_ctc_lpa.desc()).limit(5).all()
         branch_placement_stats = [
             {

@@ -6,7 +6,7 @@ import StatsDashboardModal from './components/StatsDashboardModal';
 import { Sparkles, BarChart3, Lock } from 'lucide-react';
 import alphajeeLogo from './assets/logo.png';
 
-// Helper to safely parse JSON from sessionStorage
+
 const getSessionJSON = (key) => {
   try {
     const val = sessionStorage.getItem(key);
@@ -27,7 +27,7 @@ export default function App() {
   const [showStatsModal, setShowStatsModal] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
 
-  // Persist view, userInputs, and results to sessionStorage
+  
   useEffect(() => {
     sessionStorage.setItem('bw_view', view);
   }, [view]);
@@ -105,7 +105,7 @@ export default function App() {
     setUser(null);
   };
 
-  // Mappings from UI inputs to JoSAA category strings
+  
   const getBackendCategory = (category, gender) => {
     let catPrefix = "";
     if (category === "General") catPrefix = "OPEN";
@@ -123,7 +123,7 @@ export default function App() {
     setLoading(true);
     setUserInputs(inputs);
 
-    // Call /api/generate-questions
+    
     try {
       const followupPayload = {
         query: inputs.preferences,
@@ -139,6 +139,12 @@ export default function App() {
         body: JSON.stringify(followupPayload)
       });
 
+      if (response.status === 401) {
+        handleSignOut();
+        alert("Your session has expired. Please sign in again.");
+        return;
+      }
+
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
@@ -150,7 +156,7 @@ export default function App() {
         setInitialProfile(data.profile);
         setView('questionnaire');
       } else {
-        // No questions generated, query recommendations directly with parsed profile
+        
         await handleFetchRecommendations(inputs, data.profile);
       }
     } catch (error) {
@@ -185,6 +191,12 @@ export default function App() {
         },
         body: JSON.stringify(payload)
       });
+
+      if (response.status === 401) {
+        handleSignOut();
+        alert("Your session has expired. Please sign in again.");
+        return;
+      }
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -222,7 +234,7 @@ export default function App() {
 
   return (
     <div className="app-container">
-      {/* Header */}
+      {}
       <header className="header">
         <div className="logo" onClick={() => setView('form')} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <img src={alphajeeLogo} alt="AlphaJEE" style={{ height: '32px', width: '32px', objectFit: 'contain' }} />
@@ -261,7 +273,7 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content */}
+      {}
       {loading ? (
         <div className="predictor-main">
           <div className="loader-wrapper">
@@ -297,14 +309,14 @@ export default function App() {
         />
       )}
 
-      {/* Global Stats Dashboard Modal */}
+      {}
       <StatsDashboardModal
         isOpen={showStatsModal}
         onClose={() => setShowStatsModal(false)}
         token={token}
       />
 
-      {/* Footer */}
+      {}
       <footer className="footer">
         <span>2026 BranchWise. MERITVERSE PVT LTD.</span>
         <div className="footer-links">

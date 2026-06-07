@@ -1,54 +1,54 @@
-# from database import SessionLocal
-# import crud,json
-# import json
-# from models import College,Branch
 
 
-# with open('dummy.json','r') as f:
-#     data=json.load(f)
 
-# db = SessionLocal()
 
-# crud.create_college(
-#     db=db,
-#     college_name="IIT Bombay",
-#     branch_name="Computer Science",
-#     closing_rank=68,
-#     avg_ctc=23.5,
-#     placement_percentage=90.55
-# )
 
-# for branch in data["branches"]:
 
-#     branch_obj = Branch(
-#         college_id=college.id,
 
-#         branch_name=branch["branch_name"],
 
-#         closing_rank=branch.get(
-#             "closing_rank"
-#         ),
 
-#         average_ctc_lpa=branch.get(
-#             "average_ctc_lpa"
-#         ),
 
-#         median_ctc_lpa=branch.get(
-#             "median_ctc_lpa"
-#         ),
 
-#         placement_percentage=branch.get(
-#             "placement_percentage"
-#         )
-#     )
 
-#     db.add(branch_obj)
 
-# db.commit()
 
-# db.close()
 
-# print("Data inserted!")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 from database import SessionLocal

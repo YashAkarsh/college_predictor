@@ -150,8 +150,8 @@ def extract_preferences(user_text: str,home_state: str):
         text
     )
 
-    # print("RAW RESPONSE:")
-    # print(text)
+    
+    
 
     return json.loads(text)
 

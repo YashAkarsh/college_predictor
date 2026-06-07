@@ -20,13 +20,13 @@ export default function QuestionnaireWizard({
   const handleAnswer = (value) => {
     if (!currentQuestion) return;
     
-    // Update the specific boolean preference field in the profile
+    
     setProfile(prev => ({
       ...prev,
       [currentQuestion.field]: value
     }));
     
-    // Advance index
+    
     setCurrentIndex(prev => prev + 1);
   };
 
@@ -37,14 +37,14 @@ export default function QuestionnaireWizard({
   };
 
   const handleSkip = () => {
-    handleAnswer(false); // default to false if skipped
+    handleAnswer(false); 
   };
 
   const handleFinish = () => {
     onSubmit(profile);
   };
 
-  // Convert internal field name to a clean user-facing string
+  
   const getFieldLabel = (field) => {
     return field
       .split('_')
@@ -76,7 +76,7 @@ export default function QuestionnaireWizard({
           </div>
         </div>
 
-        {/* Progress Bar */}
+        {}
         <div className="progress-bar-wrapper">
           <div 
             className="progress-bar-fill" 
@@ -86,7 +86,7 @@ export default function QuestionnaireWizard({
 
         {!isLastQuestion ? (
           <div className="wizard-body">
-            {/* Question display */}
+            {}
             <div className="question-field-badge">
               {getFieldLabel(currentQuestion.field)} Preference
             </div>
@@ -95,7 +95,7 @@ export default function QuestionnaireWizard({
               {currentQuestion.question}
             </h3>
 
-            {/* Answer Options */}
+            {}
             <div className="options-grid">
               <button 
                 type="button" 
@@ -120,7 +120,7 @@ export default function QuestionnaireWizard({
               </button>
             </div>
 
-            {/* Bottom Navigation */}
+            {}
             <div className="wizard-nav">
               <button 
                 type="button" 
@@ -166,7 +166,7 @@ export default function QuestionnaireWizard({
               Our Neural Engine has successfully compiled and aligned your customized academic preferences.
             </p>
 
-            {/* Preferences Summary Table */}
+            {}
             <div className="profile-summary-box">
               <span className="summary-title">Summary of Tuned Options</span>
               <div className="summary-grid">
@@ -181,7 +181,7 @@ export default function QuestionnaireWizard({
               </div>
             </div>
 
-            {/* Submit Button */}
+            {}
             <button 
               type="button" 
               className="action-btn animate-pulse" 

@@ -36,13 +36,13 @@ export default function StatsDashboardModal({ isOpen, onClose, token }) {
 
   if (!isOpen) return null;
 
-  // Helper to calculate percentage for progress bars
+  
   const getPercentage = (count, total) => {
     if (!total) return 0;
     return Math.round((count / total) * 100);
   };
 
-  // Helper to simplify category name for display
+  
   const formatCategory = (cat) => {
     return cat.replace('_Gender_Neutral', '').replace('_Female', ' (Female)').replace('_', ' ');
   };
@@ -50,7 +50,7 @@ export default function StatsDashboardModal({ isOpen, onClose, token }) {
   return (
     <div className="stats-modal-overlay">
       <div className="stats-modal-content">
-        {/* Modal Header */}
+        {}
         <div className="stats-modal-header">
           <div className="stats-header-title">
             <BarChart3 className="stats-title-icon" />
@@ -64,7 +64,7 @@ export default function StatsDashboardModal({ isOpen, onClose, token }) {
           </button>
         </div>
 
-        {/* Modal Body */}
+        {}
         <div className="stats-modal-body">
           {loading ? (
             <div className="stats-loading">
@@ -78,9 +78,9 @@ export default function StatsDashboardModal({ isOpen, onClose, token }) {
             </div>
           ) : (
             <>
-              {/* KPI Cards Grid */}
+              {}
               <div className="stats-kpi-grid">
-                {/* Card 1 */}
+                {}
                 <div className="stats-kpi-card">
                   <div className="kpi-icon-wrapper blue">
                     <Search size={18} />
@@ -91,7 +91,7 @@ export default function StatsDashboardModal({ isOpen, onClose, token }) {
                   </div>
                 </div>
 
-                {/* Card 2 */}
+                {}
                 <div className="stats-kpi-card">
                   <div className="kpi-icon-wrapper green">
                     <Users size={18} />
@@ -102,7 +102,7 @@ export default function StatsDashboardModal({ isOpen, onClose, token }) {
                   </div>
                 </div>
 
-                {/* Card 3 */}
+                {}
                 <div className="stats-kpi-card">
                   <div className="kpi-icon-wrapper purple">
                     <TrendingUp size={18} />
@@ -115,7 +115,7 @@ export default function StatsDashboardModal({ isOpen, onClose, token }) {
                   </div>
                 </div>
 
-                {/* Card 4 */}
+                {}
                 <div className="stats-kpi-card">
                   <div className="kpi-icon-wrapper yellow">
                     <Compass size={18} />
@@ -127,11 +127,11 @@ export default function StatsDashboardModal({ isOpen, onClose, token }) {
                 </div>
               </div>
 
-              {/* Main Analysis Sections */}
+              {}
               <div className="stats-details-grid">
-                {/* Left Column: Search Distributions */}
+                {}
                 <div className="stats-section-column">
-                  {/* Category Distribution */}
+                  {}
                   <div className="stats-card">
                     <h3 className="section-card-title">Category Distribution</h3>
                     <div className="distribution-list">
@@ -156,9 +156,9 @@ export default function StatsDashboardModal({ isOpen, onClose, token }) {
                     </div>
                   </div>
 
-                  {/* Exam & States */}
+                  {}
                   <div className="stats-row-grid">
-                    {/* Exam Type Distribution */}
+                    {}
                     <div className="stats-card">
                       <h3 className="section-card-title">Exam Type</h3>
                       <div className="distribution-list">
@@ -183,7 +183,7 @@ export default function StatsDashboardModal({ isOpen, onClose, token }) {
                       </div>
                     </div>
 
-                    {/* Top States Distribution */}
+                    {}
                     <div className="stats-card">
                       <h3 className="section-card-title">Top Home States</h3>
                       <div className="distribution-list">
@@ -210,9 +210,9 @@ export default function StatsDashboardModal({ isOpen, onClose, token }) {
                   </div>
                 </div>
 
-                {/* Right Column: Database Placement Metrics */}
+                {}
                 <div className="stats-section-column">
-                  {/* Top Placement Colleges */}
+                  {}
                   <div className="stats-card">
                     <h3 className="section-card-title">
                       <Award size={16} className="inline-icon" /> Top 5 Colleges by Average CTC
@@ -237,7 +237,7 @@ export default function StatsDashboardModal({ isOpen, onClose, token }) {
                     </div>
                   </div>
 
-                  {/* Top Placement Branches */}
+                  {}
                   <div className="stats-card">
                     <h3 className="section-card-title">
                       <BookOpen size={16} className="inline-icon" /> Top 5 Branches by Placement CTC

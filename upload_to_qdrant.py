@@ -69,7 +69,7 @@ for college_folder in os.listdir(ROOT_DATA_FOLDER):
     college_id = int(parts[0])
     json_name = "_".join(parts[1:]) + ".json"
     
-    # Recursively find the JSON file inside structured_json/
+    
     json_path = None
     for root, dirs, files in os.walk("structured_json"):
         if json_name in files:
@@ -179,9 +179,9 @@ print(
     f"\nCollection contains {count.count} vectors."
 )
 
-# ==================================
-# CLEANUP
-# ==================================
+
+
+
 
 db.close()
 

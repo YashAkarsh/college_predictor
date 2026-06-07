@@ -109,7 +109,7 @@ def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: s
     if (profile is None or not profile.get("vector_query","").strip()):
         from models import BranchCutoff, Branch, College
         
-        # Now, fetch those branches and their cutoffs
+        
         recommendations = []
         if eligible_branch_ids:
             branches = (
@@ -159,7 +159,7 @@ def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: s
             scored_candidates.append((point, final_score))
         scored_candidates.sort(key=lambda x: x[1], reverse=True)
         
-        # Helper to check keywords in query text safely
+        
         def query_contains_keywords(query_text: str, keywords: list) -> bool:
             for kw in keywords:
                 if len(kw) <= 3:

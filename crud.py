@@ -2,8 +2,8 @@ from sqlalchemy.orm import Session
 from sqlalchemy import and_, not_, or_
 from models import College,Branch,BranchCutoff
 
-# Exclude B.Arch / Architecture / B.Plan / Planning branches from results
-# but allow "Naval Architecture" (IIT KGP Ocean Engineering)
+
+
 def _exclude_architecture_filter():
     return and_(
         ~Branch.branch_name.ilike("%B.Arch%"),
@@ -18,11 +18,11 @@ def _exclude_architecture_filter():
 def get_college_state(college_name: str) -> str:
     name = college_name.lower()
     
-    # Specific state-level keywords first to prevent substring issues
+    
     if "arunachal" in name: return "Arunachal Pradesh"
     if "andhra pradesh" in name: return "Andhra Pradesh"
     
-    # City/college-based specific mappings
+    
     if "bhilai" in name: return "Chhattisgarh"
     if "bhubaneswar" in name: return "Odisha"
     if "rourkela" in name: return "Odisha"
@@ -48,7 +48,7 @@ def get_college_state(college_name: str) -> str:
     if "raipur" in name: return "Chhattisgarh"
     if "srinagar" in name: return "Jammu and Kashmir"
     
-    # Now check state name patterns
+    
     if "assam" in name: return "Assam"
     if "bihar" in name and "bihari" not in name: return "Bihar"
     if "chhattisgarh" in name: return "Chhattisgarh"
@@ -78,7 +78,7 @@ def get_college_state(college_name: str) -> str:
     if "uttarakhand" in name: return "Uttarakhand"
     if "west bengal" in name: return "West Bengal"
     
-    # Generic "bhu" / UP cities fallback
+    
     if "bhu" in name or "varanasi" in name or "kanpur" in name or "allahabad" in name or "lucknow" in name: return "Uttar Pradesh"
 
     return ""
@@ -117,7 +117,7 @@ def create_college(db: Session,data:dict, id: int = None):
     overall_average_ctc=data.get("overall_average_ctc_lpa"),
     overall_median_ctc=data.get("overall_median_ctc_lpa"),
     overall_placement_percentage=data.get("overall_placement_percentage"),
-    # incubation_center_name=data["incubation_center_name"]
+    
     )
     db.add(college)
     db.commit()
@@ -359,7 +359,7 @@ def get_cutoff(
     branch_id: int,
     category: str
 ):
-    # Try 2025 cutoff first, fallback to 2024, then any
+    
     cutoff = (
         db.query(BranchCutoff)
         .filter(BranchCutoff.branch_id == branch_id)

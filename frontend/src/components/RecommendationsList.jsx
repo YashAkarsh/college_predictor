@@ -20,8 +20,8 @@ export default function RecommendationsList({
   const handleInfoClick = (item) => {
     setSelectedStatsItem(item);
   };
-  const [selectedProbability, setSelectedProbability] = useState('All'); // 'All', 'High', 'Medium', 'Low'
-  const [selectedCollegeType, setSelectedCollegeType] = useState('All'); // 'All', 'IIT', 'NIT', 'IIIT'
+  const [selectedProbability, setSelectedProbability] = useState('All'); 
+  const [selectedCollegeType, setSelectedCollegeType] = useState('All'); 
   const [selectedDegree, setSelectedDegree] = useState('B.Tech');
   const [selectedBranches, setSelectedBranches] = useState({
     CS: false,
@@ -39,7 +39,7 @@ export default function RecommendationsList({
     setPrefText(userInputs?.preferences || '');
   }, [userInputs]);
 
-  // Track the original top recommendation from the backend to correctly attach the AI explanation
+  
   const originalTopChoice = useMemo(() => {
     const recs = results?.recommendations || [];
     if (recs.length === 0) return null;
@@ -100,7 +100,7 @@ export default function RecommendationsList({
     }
   };
 
-  // Extract all unique colleges from the results list
+  
   const uniqueColleges = useMemo(() => {
     const list = recommendations.map(item => item.college_name);
     return ['All', ...[...new Set(list)].sort()];
@@ -131,7 +131,7 @@ export default function RecommendationsList({
     if (hasCivil) branchKeys.Civil = true;
     setSelectedBranches(branchKeys);
 
-    // Only match a specific college if the user explicitly typed its full name or a unique abbreviation
+    
     let matchedCollege = 'All';
     const commonAbbreviations = ['iit', 'nit', 'iiit', 'gfti'];
     if (pref.trim()) {
@@ -139,7 +139,7 @@ export default function RecommendationsList({
         if (col === 'All') continue;
         const colLower = col.toLowerCase();
         
-        // Only match on unique bracketed abbreviations (e.g. "(BHU)", "(ISM)"), skip generic ones like "(IIT)", "(IIIT)"
+        
         const bracketMatch = col.match(/\(([^)]+)\)/);
         if (bracketMatch && !commonAbbreviations.includes(bracketMatch[1].toLowerCase()) && pref.includes(bracketMatch[1].toLowerCase())) {
           matchedCollege = col;
@@ -157,7 +157,7 @@ export default function RecommendationsList({
     setSortBy('cutoff');
   }, [results, userInputs, uniqueColleges]);
 
-  // Toggle branch filter
+  
   const handleBranchToggle = (key) => {
     setSelectedBranches(prev => ({
       ...prev,
@@ -165,10 +165,10 @@ export default function RecommendationsList({
     }));
   };
 
-  // Helper to calculate probability based on closing rank vs student rank
-  // High: Closing Rank >= student rank + 1000
-  // Medium: Closing Rank is between student rank and student rank + 1000
-  // Low: Closing Rank < student rank (unlikely but can appear if closing rank is near)
+  
+  
+  
+  
   const getProbabilityLabel = (closingRank, studentRank) => {
     if (!closingRank) return 'Medium';
     const ratio = studentRank / closingRank;
@@ -177,16 +177,16 @@ export default function RecommendationsList({
     return 'Low';
   };
 
-  // Filter and sort recommendations based on state filters, search term, sidebar selections
+  
   const filteredRecs = useMemo(() => {
     const filtered = recommendations.filter(item => {
-      // 1. Search term match (college, branch, location)
+      
       const query = searchTerm.toLowerCase();
       const collegeMatch = item.college_name.toLowerCase().includes(query);
       const branchMatch = item.branch_name.toLowerCase().includes(query);
       const matchesSearch = collegeMatch || branchMatch;
 
-      // 3. College Type check
+      
       const isIIIT = item.college_name.toLowerCase().includes('iiit') || item.college_name.toLowerCase().includes('information technology');
       const isIIT = (item.college_name.toLowerCase().includes('iit') || item.college_name.toLowerCase().includes('indian institute of technology')) && !isIIIT;
       const isNIT = item.college_name.toLowerCase().includes('nit') || item.college_name.toLowerCase().includes('national institute of technology');
@@ -195,15 +195,15 @@ export default function RecommendationsList({
         (selectedCollegeType === 'NIT' && isNIT) ||
         (selectedCollegeType === 'IIIT' && isIIIT);
 
-      // 2. Probability check
+      
       const studentRank = isIIT ? (userInputs.advRank || userInputs.rank) : userInputs.rank;
       const prob = getProbabilityLabel(item.closing_rank, studentRank);
       const matchesProb = selectedProbability === 'All' || prob === selectedProbability;
 
-      // 4. College Name dropdown filter check
+      
       const matchesCollege = selectedCollege === 'All' || item.college_name === selectedCollege;
 
-      // 5. Branch category check
+      
       const branchName = item.branch_name.toLowerCase();
       const isCS = branchName.includes('computer') || branchName.includes('cse') || branchName.includes('computing') || branchName.includes('data science') || branchName.includes('artificial');
       const isElec = branchName.includes('electrical') || branchName.includes('electronics') || branchName.includes('ece') || branchName.includes('ic');
@@ -216,14 +216,14 @@ export default function RecommendationsList({
       if (selectedBranches.Mechanical && isMech) matchesBranch = true;
       if (selectedBranches.Civil && isCivil) matchesBranch = true;
 
-      // If none of the categories are matched, check if all checkboxes are false
+      
       const noneSelected = !selectedBranches.CS && !selectedBranches.Electronics && !selectedBranches.Mechanical && !selectedBranches.Civil;
-      if (noneSelected) matchesBranch = true; // show everything if no filter is checked
+      if (noneSelected) matchesBranch = true; 
 
       return matchesSearch && matchesProb && matchesType && matchesBranch && matchesCollege;
     });
 
-    // Sort the filtered results dynamically
+    
     return [...filtered].sort((a, b) => {
       if (sortBy === 'brand') {
         const rankA = a.nirf_rank === null || a.nirf_rank === undefined ? Infinity : a.nirf_rank;
@@ -235,7 +235,7 @@ export default function RecommendationsList({
       } else if (sortBy === 'cutoff') {
         return a.closing_rank - b.closing_rank;
       } else {
-        // Default: Sort by AI similarity score descending
+        
         return (b.similarity_score || 0) - (a.similarity_score || 0);
       }
     });
@@ -276,7 +276,7 @@ export default function RecommendationsList({
 
   return (
     <div className="results-container">
-      {/* Sidebar Filters */}
+      {}
       <div className={`sidebar ${isFiltersExpanded ? 'expanded' : ''}`}>
         <div className="sidebar-header">
           <span className="sidebar-title">Filters</span>
@@ -286,7 +286,7 @@ export default function RecommendationsList({
           </div>
         </div>
 
-        {/* Probability Filter */}
+        {}
         <div className="filter-section">
           <span className="filter-label">Probability</span>
           <div className="pill-group">
@@ -302,7 +302,7 @@ export default function RecommendationsList({
           </div>
         </div>
 
-        {/* College Type Filter */}
+        {}
         <div className="filter-section">
           <span className="filter-label">College Type</span>
           <div className="pill-group">
@@ -318,7 +318,7 @@ export default function RecommendationsList({
           </div>
         </div>
 
-        {/* College Name Filter */}
+        {}
         <div className="filter-section">
           <span className="filter-label">College Name</span>
           <select
@@ -334,7 +334,7 @@ export default function RecommendationsList({
           </select>
         </div>
 
-        {/* Branch Types */}
+        {}
         <div className="filter-section">
           <span className="filter-label">Branch Types</span>
           <div className="checkbox-list">
@@ -373,7 +373,7 @@ export default function RecommendationsList({
           </div>
         </div>
 
-        {/* Degree */}
+        {}
         <div className="filter-section">
           <span className="filter-label">Degree</span>
           <div className="pill-group">
@@ -389,16 +389,16 @@ export default function RecommendationsList({
           </div>
         </div>
 
-        {/* Apply Intelligence Button */}
+        {}
         <button className="sidebar-action-btn" onClick={() => alert("AI Filter parameters applied to query!")}>
           <Sparkles size={14} />
           Apply Intelligence
         </button>
       </div>
 
-      {/* Main Results Content Area */}
+      {}
       <div className="results-content">
-        {/* Results Header */}
+        {}
         <div className="results-header-row">
           <div className="results-title-group">
             <h1>BranchWise 2026</h1>
@@ -406,7 +406,7 @@ export default function RecommendationsList({
           </div>
 
           <div className="badge-row">
-            {/* Rank Badge */}
+            {}
             <div className="badge-card">
               <Award className="badge-icon" size={18} />
               <div className="badge-info">
@@ -415,7 +415,7 @@ export default function RecommendationsList({
               </div>
             </div>
 
-            {/* Advanced Rank Badge (if present) */}
+            {}
             {userInputs.advRank && (
               <div className="badge-card">
                 <Award className="badge-icon" size={18} style={{ color: 'var(--primary-green)' }} />
@@ -426,7 +426,7 @@ export default function RecommendationsList({
               </div>
             )}
 
-            {/* Category Badge */}
+            {}
             <div className="badge-card">
               <Sparkles className="badge-icon" size={18} />
               <div className="badge-info">
@@ -435,7 +435,7 @@ export default function RecommendationsList({
               </div>
             </div>
 
-            {/* State Domicile Badge */}
+            {}
             <div className="badge-card">
               <MapPin className="badge-icon" size={18} />
               <div className="badge-info">
@@ -444,7 +444,7 @@ export default function RecommendationsList({
               </div>
             </div>
 
-            {/* Edit Button */}
+            {}
             <button className="edit-btn" onClick={onEdit} title="Edit Parameters">
               <Pencil size={16} />
             </button>
@@ -490,9 +490,9 @@ export default function RecommendationsList({
           </div>
         </div>
 
-        {/* AI Counselor Insights Card removed from top per preference */}
+        {}
 
-        {/* Results Action Banner with Disclaimer & Download */}
+        {}
         <div className="results-action-banner">
           <div className="disclaimer-box">
             <span className="disclaimer-title">Disclaimer</span>
@@ -506,7 +506,7 @@ export default function RecommendationsList({
           </button>
         </div>
 
-        {/* Search & Sort Controls Row */}
+        {}
         <div className="search-sort-row">
           <div className="search-wrapper">
             <Search size={18} className="search-icon" />
@@ -539,9 +539,9 @@ export default function RecommendationsList({
           </div>
         </div>
 
-        {/* Recommendations Table */}
+        {}
         <div className="recommendations-card-container">
-          {/* Header Row */}
+          {}
           <div className="rec-header-row">
             <span>College & Location</span>
             <span>Branch</span>
@@ -550,7 +550,7 @@ export default function RecommendationsList({
             <span>2025 CL</span>
           </div>
 
-          {/* Cards List */}
+          {}
           {filteredRecs.length === 0 ? (
             <div style={{ padding: '40px', textAlign: 'center', color: '#5f6368' }}>
               No colleges found matching your filter criteria. Try adjusting the filters.
@@ -564,7 +564,7 @@ export default function RecommendationsList({
 
               return (
                 <div className="rec-card" key={idx}>
-                  {/* College name and location */}
+                  {}
                   <div className="college-cell">
                     <img
                       src={iitImage}
@@ -595,13 +595,13 @@ export default function RecommendationsList({
                     </div>
                   </div>
 
-                  {/* Branch name */}
+                  {}
                   <div className="branch-cell">
                     <span className="branch-name">{item.branch_name}</span>
                     <span className="branch-duration">B.Tech | 4 Years</span>
                   </div>
 
-                  {/* Probability */}
+                  {}
                   <div className="probability-cell">
                     <span className={`prob-badge ${prob.toLowerCase()}`}>
                       {prob} Probability
@@ -609,12 +609,12 @@ export default function RecommendationsList({
                   </div>
 
 
-                  {/* 2024 CL */}
+                  {}
                   <div className="rank-24-cell">
                     <span className="rank-label">2024 CL:</span> {item.closing_rank_2024 || 'N/A'}
                   </div>
 
-                  {/* 2025 CL */}
+                  {}
                   <div className="rank-25-cell">
                     <span className="rank-label">2025 CL:</span> {item.closing_rank_2025 || 'N/A'}
                     <span className="details-btn-wrapper" style={{ marginLeft: '12px' }}>
@@ -624,7 +624,7 @@ export default function RecommendationsList({
                     </span>
                   </div>
 
-                  {/* Nested Top Choice Explanation under the first card */}
+                  {}
                   {originalTopChoice && item.college_name === originalTopChoice.college_name && item.branch_name === originalTopChoice.branch_name && showTopChoiceExplanation && results?.ai_explanation && (
                     <div className="top-choice-explanation">
                       <Sparkles size={14} className="text-green animate-pulse" style={{ flexShrink: 0, marginTop: '2px', color: '#87FF8B' }} />
@@ -637,9 +637,9 @@ export default function RecommendationsList({
           )}
         </div>
 
-        {/* Cards at the Bottom */}
+        {}
         <div className="features-grid">
-          {/* Box 1 */}
+          {}
           <div className="feature-box">
             <div className="feature-icon-wrapper">
               <ShieldCheck size={20} />
@@ -650,7 +650,7 @@ export default function RecommendationsList({
             </p>
           </div>
 
-          {/* Box 2 */}
+          {}
           <div className="feature-box">
             <div className="feature-icon-wrapper">
               <TrendingUp size={20} />
@@ -661,7 +661,7 @@ export default function RecommendationsList({
             </p>
           </div>
 
-          {/* Box 3 */}
+          {}
           <div className="feature-box">
             <div className="feature-icon-wrapper">
               <Compass size={20} />
@@ -676,7 +676,7 @@ export default function RecommendationsList({
         <span className="neural-engine-footer">POWERED BY ALPHAJEE</span>
       </div>
 
-      {/* Right Sidebar / Interactive AI Panel */}
+      {}
       <div className="right-panel">
         <div className="filter-section">
           <span className="filter-label">AI Search Keywords</span>
@@ -717,7 +717,7 @@ export default function RecommendationsList({
         </div>
       </div>
 
-      {/* Detailed Stats Modal */}
+      {}
       {selectedStatsItem && (
         <div className="stats-modal-overlay">
           <div className="stats-modal-content branch-detail-modal">

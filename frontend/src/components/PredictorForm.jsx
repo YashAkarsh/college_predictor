@@ -2,11 +2,42 @@ import React, { useState } from 'react';
 import { Zap, Lock } from 'lucide-react';
 
 const INDIAN_STATES = [
-  "Andhra Pradesh", "Assam", "Bihar", "Chhattisgarh", "Delhi", "Goa",
-  "Gujarat", "Himachal Pradesh", "Jammu and Kashmir", "Jharkhand",
-  "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Odisha",
-  "Punjab", "Rajasthan", "Tamil Nadu", "Telangana", "Uttar Pradesh",
-  "Uttarakhand", "West Bengal"
+  "Andaman and Nicobar Islands",
+  "Andhra Pradesh",
+  "Arunachal Pradesh",
+  "Assam",
+  "Bihar",
+  "Chandigarh",
+  "Chhattisgarh",
+  "Dadra and Nagar Haveli and Daman and Diu",
+  "Delhi",
+  "Goa",
+  "Gujarat",
+  "Haryana",
+  "Himachal Pradesh",
+  "Jammu and Kashmir",
+  "Jharkhand",
+  "Karnataka",
+  "Kerala",
+  "Ladakh",
+  "Lakshadweep",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Manipur",
+  "Meghalaya",
+  "Mizoram",
+  "Nagaland",
+  "Odisha",
+  "Puducherry",
+  "Punjab",
+  "Rajasthan",
+  "Sikkim",
+  "Tamil Nadu",
+  "Telangana",
+  "Tripura",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "West Bengal"
 ];
 
 export default function PredictorForm({ onSubmit, loading, user, onSignIn, authLoading }) {
@@ -44,7 +75,7 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
         <h2 className="card-title">AlphaJEE college predictor</h2>
 
         <div className="form-grid">
-          {/* Mains Rank */}
+          {}
           <div className="form-group">
             <label htmlFor="rank">JEE Mains Rank</label>
             <input
@@ -58,7 +89,7 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
             />
           </div>
 
-          {/* Category */}
+          {}
           <div className="form-group">
             <label htmlFor="category">Category</label>
             <select
@@ -74,7 +105,7 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
             </select>
           </div>
 
-          {/* Home State */}
+          {}
           <div className="form-group">
             <label htmlFor="homestate">Home State</label>
             <select
@@ -90,7 +121,7 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
             </select>
           </div>
 
-          {/* Gender */}
+          {}
           <div className="form-group">
             <label>Gender</label>
             <div className="gender-selector">
@@ -111,7 +142,7 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
             </div>
           </div>
 
-          {/* User Preferences Text Box */}
+          {}
           <div className="form-group full-width">
             <label htmlFor="preferences">Detailed Preferences (AI Search)</label>
             <textarea
@@ -123,7 +154,7 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
             />
           </div>
 
-          {/* Qualified for JEE Advanced Checkbox Toggle */}
+          {}
           <div className="form-group full-width exam-type-group" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '6px 0' }}>
               <input 
@@ -152,7 +183,7 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
           )}
         </div>
 
-        {/* Action Button */}
+        {}
         <button type="submit" className="action-btn" disabled={loading}>
           <Zap size={18} fill={loading ? "none" : "currentColor"} className={loading ? "spinner" : ""} />
           {loading ? "Analyzing Profile..." : "Predict Colleges"}

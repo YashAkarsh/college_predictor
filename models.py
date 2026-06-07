@@ -69,4 +69,4 @@ class UserSearch(Base):
     exam_type = Column(String, nullable=True)
     homestate = Column(String, nullable=True)
     query_text = Column(String, nullable=True)
-    timestamp = Column(DateTime, default=datetime.utcnow)
+    timestamp = Column(DateTime, default=datetime.utcnow)
