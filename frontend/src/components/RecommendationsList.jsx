@@ -528,15 +528,6 @@ export default function RecommendationsList({
           </div>
         </div>
 
-        {/* Quick Tags */}
-        <div className="quick-tags">
-          <span className="quick-label">Quick:</span>
-          <button className="quick-tag" onClick={() => handleQuickFilter('top5')}>Top 5 NITs</button>
-          <button className="quick-tag" onClick={() => handleQuickFilter('cs')}>CS & IT Branches</button>
-          <button className="quick-tag" onClick={() => handleQuickFilter('core')}>Core Branches</button>
-          <button className="quick-tag" onClick={() => handleQuickFilter('domicile')}>Near My Domicile</button>
-        </div>
-
         {/* Recommendations Table */}
         <div className="recommendations-card-container">
           {/* Header Row */}

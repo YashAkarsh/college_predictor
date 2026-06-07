@@ -457,7 +457,7 @@ textarea:focus {
   display: flex;
   flex-direction: column;
   gap: 32px;
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
   width: 100%;
 }
@@ -599,7 +599,7 @@ textarea:focus {
   border: 1px solid var(--card-border);
   border-radius: 20px;
   overflow: hidden;
-  max-height: 70vh;
+  max-height: 85vh;
   overflow-y: auto;
   /* box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); */
 }
@@ -685,7 +685,7 @@ textarea:focus {
 }
 
 .college-name {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -701,7 +701,7 @@ textarea:focus {
 }
 
 .branch-name {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
