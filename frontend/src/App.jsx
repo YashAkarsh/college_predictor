@@ -167,10 +167,11 @@ export default function App() {
 
     const payload = {
       rank: inputs.rank,
+      adv_rank: inputs.advRank || null,
       query: inputs.preferences,
       category: backendCategory,
       homestate: inputs.homeState,
-      exam_type: inputs.examType,
+      exam_type: inputs.examType || "Mains",
       profile: profileObj
     };
 

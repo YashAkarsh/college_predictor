@@ -14,7 +14,8 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
   const [category, setCategory] = useState('General');
   const [homeState, setHomeState] = useState('');
   const [gender, setGender] = useState('Male');
-  const [examType, setExamType] = useState('Mains'); // 'Advanced' or 'Mains'
+  const [qualifiedAdv, setQualifiedAdv] = useState(false);
+  const [advRank, setAdvRank] = useState('');
   const [preferences, setPreferences] = useState('');
 
   const handleSubmit = (e) => {
@@ -23,11 +24,15 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
       alert("Please fill in both Rank and Home State.");
       return;
     }
+    if (qualifiedAdv && !advRank) {
+      alert("Please enter your JEE Advanced Rank.");
+      return;
+    }
     onSubmit({
       rank: parseInt(rank, 10),
+      advRank: qualifiedAdv ? parseInt(advRank, 10) : null,
       category,
       gender,
-      examType,
       homeState,
       preferences
     });
@@ -39,9 +44,9 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
         <h2 className="card-title">AlphaJEE college predictor</h2>
 
         <div className="form-grid">
-          {/* Rank */}
+          {/* Mains Rank */}
           <div className="form-group">
-            <label htmlFor="rank">Entrance Exam Rank</label>
+            <label htmlFor="rank">JEE Mains Rank</label>
             <input
               id="rank"
               type="number"
@@ -119,26 +124,33 @@ export default function PredictorForm({ onSubmit, loading, user, onSignIn, authL
           </div>
         </div>
 
-        {/* Entrance Exam Type Selection (Radio buttons styled as selector) */}
-        <div className="form-group full-width exam-type-group">
-          <label>Entrance Exam Type</label>
-          <div className="exam-type-selector">
-            <button
-              type="button"
-              className={`exam-type-btn ${examType === 'Advanced' ? 'active' : ''}`}
-              onClick={() => setExamType('Advanced')}
-            >
-              JEE Advanced
-            </button>
-            <button
-              type="button"
-              className={`exam-type-btn ${examType === 'Mains' ? 'active' : ''}`}
-              onClick={() => setExamType('Mains')}
-            >
-              JEE Mains
-            </button>
-          </div>
+        {/* Qualified for JEE Advanced Checkbox Toggle */}
+        <div className="form-group full-width exam-type-group" style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', userSelect: 'none', padding: '6px 0' }}>
+            <input 
+              type="checkbox" 
+              checked={qualifiedAdv} 
+              onChange={(e) => setQualifiedAdv(e.target.checked)}
+              style={{ width: '18px', height: '18px', accentColor: 'var(--primary-green)', cursor: 'pointer' }}
+            />
+            <span style={{ fontSize: '15px', fontWeight: '500', color: 'var(--text-secondary)' }}>Qualified for JEE Advanced?</span>
+          </label>
         </div>
+
+        {qualifiedAdv && (
+          <div className="form-group full-width" style={{ animation: 'fadeIn 0.2s ease-in-out' }}>
+            <label htmlFor="advRank">JEE Advanced Rank</label>
+            <input
+              id="advRank"
+              type="number"
+              min="1"
+              placeholder="Enter your Advanced rank"
+              value={advRank}
+              onChange={(e) => setAdvRank(e.target.value)}
+              required
+            />
+          </div>
+        )}
 
         {/* Action Button */}
         <button type="submit" className="action-btn" disabled={loading}>

@@ -72,10 +72,11 @@ export default function RecommendationsList({
         },
         body: JSON.stringify({
           rank: userInputs.rank,
+          adv_rank: userInputs.advRank || null,
           query: userInputs.preferences,
           category: backendCategory,
           homestate: userInputs.homeState,
-          exam_type: userInputs.examType,
+          exam_type: userInputs.examType || "Mains",
           profile: results?.profile || null
         })
       });
@@ -185,10 +186,6 @@ export default function RecommendationsList({
       const branchMatch = item.branch_name.toLowerCase().includes(query);
       const matchesSearch = collegeMatch || branchMatch;
 
-      // 2. Probability check
-      const prob = getProbabilityLabel(item.closing_rank, userInputs.rank);
-      const matchesProb = selectedProbability === 'All' || prob === selectedProbability;
-
       // 3. College Type check
       const isIIT = item.college_name.toLowerCase().includes('iit') || item.college_name.toLowerCase().includes('indian institute of technology');
       const isNIT = item.college_name.toLowerCase().includes('nit') || item.college_name.toLowerCase().includes('national institute of technology');
@@ -197,6 +194,11 @@ export default function RecommendationsList({
         (selectedCollegeType === 'IIT' && isIIT) ||
         (selectedCollegeType === 'NIT' && isNIT) ||
         (selectedCollegeType === 'IIIT' && isIIIT);
+
+      // 2. Probability check
+      const studentRank = isIIT ? (userInputs.advRank || userInputs.rank) : userInputs.rank;
+      const prob = getProbabilityLabel(item.closing_rank, studentRank);
+      const matchesProb = selectedProbability === 'All' || prob === selectedProbability;
 
       // 4. College Name dropdown filter check
       const matchesCollege = selectedCollege === 'All' || item.college_name === selectedCollege;
@@ -237,7 +239,7 @@ export default function RecommendationsList({
         return (b.similarity_score || 0) - (a.similarity_score || 0);
       }
     });
-  }, [recommendations, searchTerm, selectedProbability, selectedCollegeType, selectedBranches, selectedCollege, sortBy, userInputs.rank]);
+  }, [recommendations, searchTerm, selectedProbability, selectedCollegeType, selectedBranches, selectedCollege, sortBy, userInputs.rank, userInputs.advRank]);
 
   const handleQuickFilter = (type) => {
     if (type === 'top5') {

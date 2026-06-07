@@ -11,6 +11,7 @@ class CollegeResponse(BaseModel):
 
 class RecommendationRequest(BaseModel):
     rank: int
+    adv_rank: int | None = None
     query: str
     category: str
     homestate: str

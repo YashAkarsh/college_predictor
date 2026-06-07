@@ -41,8 +41,12 @@ def load_college_json(college_id: int):
                         return {}
     return {}
 
-def build_categorized_preference_list(db: Session, rank: int, category: str, profile: dict, exam_type: str, homestate: str, original_recommendations: list):
-    all_branches_with_cutoffs = crud.get_all_branches_with_cutoffs(db, category, exam_type, homestate)
+def build_categorized_preference_list(db: Session, rank: int, category: str, profile: dict, exam_type: str, homestate: str, original_recommendations: list, adv_rank: int | None = None):
+    if adv_rank is not None:
+        all_branches_with_cutoffs = crud.get_all_branches_with_cutoffs(db, category, "Advanced", homestate) + \
+                                    crud.get_all_branches_with_cutoffs(db, category, "Mains", homestate)
+    else:
+        all_branches_with_cutoffs = crud.get_all_branches_with_cutoffs(db, category, exam_type, homestate)
     
     ai_recs_set = set()
     for rec in original_recommendations:
@@ -64,13 +68,19 @@ def build_categorized_preference_list(db: Session, rank: int, category: str, pro
         if not is_ai_rec:
             continue
         
-        if closing_rank < 0.7 * rank:
+        is_iit = ("indian institute of technology" in college_name.lower() or 
+                  "iit " in college_name.lower() or 
+                  "(iit)" in college_name.lower() or 
+                  " iit " in college_name.lower())
+        target_rank = (adv_rank if adv_rank is not None else rank) if is_iit else rank
+        
+        if closing_rank < 0.7 * target_rank:
             cat = "Super Dream"
-        elif closing_rank < rank:
+        elif closing_rank < target_rank:
             cat = "Dream"
-        elif closing_rank < 1.3 * rank:
+        elif closing_rank < 1.3 * target_rank:
             cat = "Best Match"
-        elif closing_rank < 1.8 * rank:
+        elif closing_rank < 1.8 * target_rank:
             cat = "Realistic"
         else:
             cat = "Safe"
@@ -338,7 +348,8 @@ def recommend_colleges(request: RecommendationRequest,db: Session = Depends(get_
         profile=profile,
         exam_type=request.exam_type,
         homestate=request.homestate,
-        user_query=request.query
+        user_query=request.query,
+        adv_rank=request.adv_rank
     )
     
     top_choice = res.get("recommendations", [])[0] if res.get("recommendations") else None
@@ -455,7 +466,8 @@ def export_choices(request: RecommendationRequest, db: Session = Depends(get_db)
         exam_type=request.exam_type,
         homestate=request.homestate,
         user_query=request.query,
-        ignore_rank=True
+        ignore_rank=True,
+        adv_rank=request.adv_rank
     )
     recommended_list = res.get("recommendations", [])
 
@@ -466,7 +478,8 @@ def export_choices(request: RecommendationRequest, db: Session = Depends(get_db)
         profile=profile,
         exam_type=request.exam_type or "Advanced",
         homestate=request.homestate,
-        original_recommendations=recommended_list
+        original_recommendations=recommended_list,
+        adv_rank=request.adv_rank
     )
 
     output = io.StringIO()

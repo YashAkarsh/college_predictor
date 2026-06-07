@@ -85,20 +85,30 @@ def calculate_hybrid_score(v_score: float, payload: dict, profile: dict) -> floa
 
     return score
 
-def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: str = "Advanced", homestate: str = "", user_query: str = "", ignore_rank: bool = False):
-    if ignore_rank:
-        all_branches = crud.get_all_branches_with_cutoffs(db, category, exam_type=exam_type, homestate=homestate)
-        eligible_branch_ids = [item["branch"].id for item in all_branches]
+def recommend(db,rank: int,category:str,profile:dict | None = None, exam_type: str = "Advanced", homestate: str = "", user_query: str = "", ignore_rank: bool = False, adv_rank: int | None = None):
+    if adv_rank is not None:
+        if ignore_rank:
+            all_branches = crud.get_all_branches_with_cutoffs(db, category, exam_type="Advanced", homestate=homestate) + \
+                           crud.get_all_branches_with_cutoffs(db, category, exam_type="Mains", homestate=homestate)
+            eligible_branch_ids = [item["branch"].id for item in all_branches]
+        else:
+            iit_ids = crud.get_eligible_branch_ids(db, adv_rank, category, exam_type="Advanced", homestate=homestate)
+            mains_ids = crud.get_eligible_branch_ids(db, rank, category, exam_type="Mains", homestate=homestate)
+            eligible_branch_ids = list(set(iit_ids + mains_ids))
     else:
-        eligible_branch_ids = (
-            crud.get_eligible_branch_ids(
-                db,
-                rank,
-                category,
-                exam_type=exam_type,
-                homestate=homestate
+        if ignore_rank:
+            all_branches = crud.get_all_branches_with_cutoffs(db, category, exam_type=exam_type, homestate=homestate)
+            eligible_branch_ids = [item["branch"].id for item in all_branches]
+        else:
+            eligible_branch_ids = (
+                crud.get_eligible_branch_ids(
+                    db,
+                    rank,
+                    category,
+                    exam_type=exam_type,
+                    homestate=homestate
+                )
             )
-        )
     if not eligible_branch_ids:
         return {
             "profile": profile or {},
