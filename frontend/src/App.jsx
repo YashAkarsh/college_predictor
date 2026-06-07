@@ -328,10 +328,8 @@ export default function App() {
 
       {/* Footer */}
       <footer className="footer">
-        <div className="footer-left" style={{ display: 'flex', flexDirection: 'column', gap: '4px', textAlign: 'left' }}>
-          <span>2026 BranchWise. MERITVERSE PRIVATE LIMITED.</span>
-          <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Devs: Yash Akarsh and Samarth Ravishankar</span>
-        </div>
+        <span>© 2026 BranchWise. MERITVERSE PRIVATE LIMITED.</span>
+        <span className="footer-devs" style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Devs: Yash Akarsh and Samarth Ravishankar</span>
         <div className="footer-links">
           <a href="#privacy" onClick={(e) => {
             e.preventDefault();
