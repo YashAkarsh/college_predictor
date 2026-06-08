@@ -418,8 +418,9 @@ def recommend_colleges(request: RecommendationRequest,db: Session = Depends(get_
     explanations = {}
     if recommendations and (profile.get("vector_query", "").strip() or any(profile.get(k) for k in profile if isinstance(profile[k], bool) and profile[k])):
         choices_metadata = []
-        for rec in recommendations:
+        for idx, rec in enumerate(recommendations):
             choices_metadata.append({
+                "id": idx,
                 "college_name": rec["college_name"],
                 "branch_name": rec["branch_name"],
                 "avg_ctc": rec["avg_ctc"],
@@ -430,7 +431,14 @@ def recommend_colleges(request: RecommendationRequest,db: Session = Depends(get_
                 "startups": rec["notable_startups"]
             })
             
-        explanations = generate_multiple_explanations(profile, choices_metadata)
+        raw_explanations = generate_multiple_explanations(profile, choices_metadata)
+        
+        # Map back to exact keys
+        for idx, rec in enumerate(recommendations):
+            key_str = f"{rec['college_name']} | {rec['branch_name']}"
+            explanation = raw_explanations.get(str(idx)) or raw_explanations.get(idx)
+            if explanation:
+                explanations[key_str] = explanation
         
     res["ai_explanations"] = explanations
     res["ai_explanation"] = list(explanations.values())[0] if explanations else ""

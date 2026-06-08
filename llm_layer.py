@@ -182,12 +182,12 @@ For each option, write a very short explanation (exactly 1 or 2 short sentences,
 CRITICAL: You MUST be extremely specific. Look at each choice's metadata (student_clubs, sports_infrastructure, startups, incubation_center) and mention specific ones by name (e.g. a specific club name, sports facility, or startup/incubator name) to prove why this college fits!
 Keep the message crisp, short, and highly particular. Use 1 or 2 emojis.
 
-Return the result as a JSON object mapping the key (formatted exactly as "College Name | Branch Name") to its explanation string.
+Return the result as a JSON object mapping the "id" of the option (as a string, e.g. "0", "1", "2") to its explanation string.
 
 Example:
 {{
-  "IIT Kanpur | Electrical Engineering": "This is a great match because... 🚀",
-  "IIT Kharagpur | Electronics Engineering": "This fits because... 🎨"
+  "0": "This is a great match because... 🚀",
+  "1": "This fits because... 🎨"
 }}
 """
     try:
