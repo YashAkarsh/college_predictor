@@ -398,22 +398,36 @@ def recommend_colleges(request: RecommendationRequest,db: Session = Depends(get_
         adv_rank=request.adv_rank
     )
     
-    recommendations = res.get("recommendations", [])[:3]
+    recommendations_list = res.get("recommendations", [])
+    college_cache = {}
+    for rec in recommendations_list:
+        col_name = rec["college_name"]
+        if col_name not in college_cache:
+            db_college = db.query(College).filter(College.college_name == col_name).first()
+            college_metadata = load_college_json(db_college.id) if db_college else {}
+            college_cache[col_name] = college_metadata
+        else:
+            college_metadata = college_cache[col_name]
+            
+        rec["student_clubs"] = college_metadata.get("student_clubs", [])
+        rec["sports_infrastructure"] = college_metadata.get("sports_infrastructure", [])
+        rec["incubation_center_name"] = college_metadata.get("incubation_center_name")
+        rec["notable_startups"] = college_metadata.get("notable_startups", [])
+
+    recommendations = recommendations_list[:3]
     explanations = {}
     if recommendations and (profile.get("vector_query", "").strip() or any(profile.get(k) for k in profile if isinstance(profile[k], bool) and profile[k])):
         choices_metadata = []
         for rec in recommendations:
-            db_college = db.query(College).filter(College.college_name == rec["college_name"]).first()
-            college_metadata = load_college_json(db_college.id) if db_college else {}
             choices_metadata.append({
                 "college_name": rec["college_name"],
                 "branch_name": rec["branch_name"],
                 "avg_ctc": rec["avg_ctc"],
                 "closing_rank": rec["closing_rank"],
-                "student_clubs": college_metadata.get("student_clubs", []),
-                "sports_infrastructure": college_metadata.get("sports_infrastructure", []),
-                "incubation_center": college_metadata.get("incubation_center_name"),
-                "startups": college_metadata.get("notable_startups", [])
+                "student_clubs": rec["student_clubs"],
+                "sports_infrastructure": rec["sports_infrastructure"],
+                "incubation_center": rec["incubation_center_name"],
+                "startups": rec["notable_startups"]
             })
             
         explanations = generate_multiple_explanations(profile, choices_metadata)

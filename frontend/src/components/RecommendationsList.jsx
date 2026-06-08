@@ -796,6 +796,66 @@ export default function RecommendationsList({
                 </div>
               </div>
 
+              {/* College Environment Details */}
+              <h3 className="section-card-title" style={{ marginTop: '24px', marginBottom: '12px', fontSize: '14px', fontWeight: '600', color: 'var(--text-primary)', borderTop: '1px solid rgba(255, 255, 255, 0.05)', paddingTop: '16px', textAlign: 'left' }}>College Environment</h3>
+              
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '20px' }}>
+                {selectedStatsItem.nirf_rank && (
+                  <div className="stats-kpi-card" style={{ padding: '16px', flexDirection: 'column', alignItems: 'flex-start' }}>
+                    <span className="kpi-label">NIRF Rank</span>
+                    <span className="kpi-value" style={{ fontSize: '18px', color: 'var(--primary-green)' }}>#{selectedStatsItem.nirf_rank}</span>
+                  </div>
+                )}
+                <div className="stats-kpi-card" style={{ padding: '16px', flexDirection: 'column', alignItems: 'flex-start' }}>
+                  <span className="kpi-label">Incubation Center</span>
+                  <span className="kpi-value" style={{ fontSize: '13px', fontWeight: '500', marginTop: '4px', textAlign: 'left', color: 'white' }}>
+                    {selectedStatsItem.incubation_center_name || 'N/A'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Notable Startups */}
+              {selectedStatsItem.notable_startups && selectedStatsItem.notable_startups.length > 0 && (
+                <div style={{ marginBottom: '20px', textAlign: 'left' }}>
+                  <h4 style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Notable Startups</h4>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    {selectedStatsItem.notable_startups.map((startup, idx) => (
+                      <span key={idx} className="prob-badge" style={{ background: 'rgba(255, 255, 255, 0.04)', color: 'var(--text-secondary)', padding: '6px 12px', borderRadius: '6px', fontSize: '12px', border: '1px solid rgba(255,255,255,0.02)' }}>
+                        {startup}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Student Clubs */}
+              {selectedStatsItem.student_clubs && selectedStatsItem.student_clubs.length > 0 && (
+                <div style={{ marginBottom: '20px', textAlign: 'left' }}>
+                  <h4 style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Student Clubs & Societies</h4>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    {selectedStatsItem.student_clubs.map((club, idx) => (
+                      <span key={idx} className="prob-badge" style={{ background: 'var(--primary-green-glow)', color: 'var(--primary-green)', padding: '6px 12px', borderRadius: '6px', fontSize: '12px', border: '1px solid rgba(135, 255, 139, 0.1)' }}>
+                        {club}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Sports Infrastructure */}
+              {selectedStatsItem.sports_infrastructure && selectedStatsItem.sports_infrastructure.length > 0 && (
+                <div style={{ marginBottom: '20px', textAlign: 'left' }}>
+                  <h4 style={{ fontSize: '12px', fontWeight: '600', color: 'var(--text-secondary)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Sports Facilities</h4>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    {selectedStatsItem.sports_infrastructure.map((sport, idx) => (
+                      <span key={idx} className="prob-badge" style={{ background: 'rgba(255, 255, 255, 0.04)', color: 'var(--text-secondary)', padding: '6px 12px', borderRadius: '6px', fontSize: '12px', border: '1px solid rgba(255,255,255,0.02)' }}>
+                        {sport}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div className="feature-box" style={{ marginTop: '20px', padding: '16px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
                 <span className="feature-title" style={{ fontSize: '13px', fontWeight: '600' }}>Note on Data</span>
                 <p className="feature-description" style={{ fontSize: '12px', marginTop: '4px' }}>
