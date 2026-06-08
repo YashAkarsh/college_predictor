@@ -6,6 +6,25 @@ import re
 
 load_dotenv() 
 
+def extract_json_from_text(text: str) -> str:
+    # Try to find content within ```json ... ```
+    match = re.search(r"```json\s*(.*?)\s*```", text, re.DOTALL | re.IGNORECASE)
+    if match:
+        return match.group(1).strip()
+    
+    # Try to find content within ``` ... ```
+    match = re.search(r"```\s*(.*?)\s*```", text, re.DOTALL)
+    if match:
+        return match.group(1).strip()
+        
+    # If no code block, try to find the first '{' and last '}' or first '[' and last ']'
+    bracket_match = re.search(r"(\{.*\}|\[.*\])", text, re.DOTALL)
+    if bracket_match:
+        return bracket_match.group(1).strip()
+        
+    return text.strip()
+ 
+
 USE_VERTEX = os.getenv("USE_VERTEX", "false").lower() == "true"
 GCP_PROJECT = os.getenv("GCP_PROJECT")
 GCP_LOCATION = os.getenv("GCP_LOCATION", "us-central1")
@@ -84,12 +103,9 @@ Example:
         contents=prompt
     )
 
-    text = response.text.strip()
-    text = re.sub(r"^```json\s*", "", text, flags=re.IGNORECASE)
-    text = re.sub(r"^```\s*", "", text)
-    text = re.sub(r"\s*```$", "", text)
-    text = text.strip()
+    text = extract_json_from_text(response.text)
     return json.loads(text)
+
 
 def extract_preferences(user_text: str,home_state: str):
     prompt = f"""
@@ -149,23 +165,7 @@ def extract_preferences(user_text: str,home_state: str):
         contents=prompt
     )
 
-    text = response.text.strip()
-
-    text = re.sub(
-        r"^```json\s*",
-        "",
-        text
-    )
-
-    text = re.sub(
-        r"\s*```$",
-        "",
-        text
-    )
-
-    
-    
-
+    text = extract_json_from_text(response.text)
     return json.loads(text)
 
 def generate_multiple_explanations(profile: dict, choices: list) -> dict:
@@ -195,11 +195,7 @@ Example:
             model=MODEL_NAME,
             contents=prompt
         )
-        text = response.text.strip()
-        text = re.sub(r"^```json\s*", "", text, flags=re.IGNORECASE)
-        text = re.sub(r"^```\s*", "", text)
-        text = re.sub(r"\s*```$", "", text)
-        text = text.strip()
+        text = extract_json_from_text(response.text)
         return json.loads(text)
     except Exception as e:
         print(f"Error generating multiple explanations: {e}")
